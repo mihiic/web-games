@@ -1,19 +1,60 @@
-# web-games
+# Saonice u produkciji — prototip
 
-## Obvezna pravila za likove
+Mali top-down 3D prototip u duhu [GAME_DESIGN.md](./GAME_DESIGN.md): božićna radionica na Sjevernom polu zamišljena kao ured frontend tima. Za sada je u fokusu **kretanje i skok**, a scena je svedena na **beskrajni korporativni pod (jednobojni tepih), saonice i igrača**.
 
-> **Svi budući likovi u ovom projektu MORAJU izgledati kao Santa Coder.** Pun style guide, paleta, skripte i tehnički podaci su u [santa-coder/README.md](santa-coder/README.md).
+## Pokretanje
 
-Kratki sažetak pravila (detalji su u poveznici iznad):
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # fizika kretanja (Node test runner)
+npm run build    # produkcijski build u dist/
+npm run preview  # lokalni pregled builda
+```
 
-- **#1 chibi proporcije:** ogromna ćelava glava (≈55 % visine, ~2,5× širina tijela), sićušno **kockasto** tijelo.
-- **Ruke = samo bijele loptice**, **stopala = samo tamne loptice**; sve lebdi odvojeno od tijela. Nema ruku, nogu, prstiju ni cipela.
-- **Nema kape, kose, brkova, bočnih šiljaka na bradi, plašta ni rekvizita** (laptop, šalica, torba…) — osim ako korisnik izričito zatraži.
-- **Lice:** velike uokvirene naočale, krupni nos, gusta smeđa brada.
-- **Izrazito low poly:** 400–600 trokuta po liku, flat shading, bez tekstura, najviše 8 flat materijala.
-- **Paleta:** topli, prigušeni tonovi u duhu priložene low-poly canyon style slike.
-- **Proces:** prije finala obavezno pokazati front, 3/4, side, back i čistu siluetu te dobiti izričito odobrenje korisnika. Svaka promjena siluete vraća na odobrenje.
+Potreban je WebGL 2 preglednik. Ako WebGL nije dostupan, prikazuje se poruka o pogrešci.
 
-Kontrolni lik i sve datoteke: [santa-coder/](santa-coder/)
+## Kontrole
 
-![Santa Coder — finalni turnaround](santa-coder/previews/final_turnaround.png)
+| Akcija | Tipkovnica | Dodir |
+|---|---|---|
+| Kretanje | `W A S D` ili strelice | virtualna palica (lijevo) |
+| Skok | `Space` | gumb **Skok** (desno) |
+| Reset na spawn | `R` | — |
+
+Kretanje je u odnosu na kameru. Skok ima *coyote time*, *jump buffer* i mogućnost male prilagodbe u zraku.
+
+## Trenutno stanje
+
+- **Svijet:** beskrajni korporativni pod — jednobojni plavo-sivi tepih bez pločica i bez zidova. Nema namještaja ni ukrasa; za sada su ostali samo igrač i saonice. Pod se nastavlja daleko izvan granica kretanja.
+- **Saonice:** središnji motiv s niskopoligonskim trupom, zlatnim sanjkama i vijencem; čvrsta su prepreka (ne može se preskočiti).
+- **Lik:** postojeći kockasti heroj (Santa Coder model iz `santa-coder/` svjesno nije dodan u igru).
+- **Svjetlo:** jedno jedino `DirectionalLight` svjetlo sa sjenama. Nema point/hemisphere/ambient svjetala, bloom-a ni postprocesiranja; topli tonovi i "svjetleći" elementi (ako ih kasnije bude) dolaze iz boja i materijala.
+- **Kamera:** fiksna, odozgo pod ~55°, automatski uklapa područje igranja u kadar za zadani omjer ekrana.
+- **Atmosfera:** lagano padanje snijega (poštuje `prefers-reduced-motion`) i vinjeta; božićna paleta i tipografija iz GDD-a.
+
+## Struktura
+
+```
+src/
+  main.js    // renderer, jedino svjetlo, kamera, petlja, povezivanje modula
+  world.js   // beskrajni pod, saonice, snijeg, sudari
+  hero.js    // lik, fizika kretanja/skoka i sudara
+  input.js   // tipkovnica + virtualna palica i gumb na dodir
+  style.css  // HUD, božićna paleta, responzivnost
+tests/
+  movement.test.mjs  // granice, sudar sa saonicama, skok, penetracija
+```
+
+### Fizika u kratkom
+
+- Fiksni pod-koraci (`120 Hz`) neovisni o FPS-u; `dt` je ograničen na 0,1 s.
+- Horizontalno: krug (radijus 0,42) naspram AABB-ova, s klizanjem uz prepreku.
+- Vertikalno: podržana su slijetanja na vrhove kocki (trenutno ih nema), rubovi su blago tolerantni.
+- Visina skoka ≈ 1,7 jedinica, dovoljna za platforme do ~1,6.
+
+## Sljedeći koraci (iz GDD-a)
+
+- Vratiti sadržaj sobe prema GDD-u: Backlog konvejer, zid/stanicu s monitorima, Review kutak, drvce, poklone, lik Santa Codera.
+- Mehanike: nošenje 3 slota, auto-pickup/deposit, bacanje mišem, kombo, timer 2:00 i deployment report.
+- Zvuk, čestice i dodatna svjetla tek kasnije — trenutno je pravilo **jedno usmjereno svjetlo**.
