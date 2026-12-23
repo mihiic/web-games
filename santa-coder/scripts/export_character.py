@@ -1,13 +1,13 @@
-"""Export the game-ready character (mesh + armature only) to GLB and FBX.
+"""Export the GRAY variant (mesh + armature only) to GLB and FBX.
 
-Run inside Blender on santa_coder_final.blend.
+Run inside Blender on santa_coder_gray_final.blend (after finalize_character.py).
 """
 import bpy
 import os
 
-ROOT = "/home/m/projects/web-games/santa-coder"
-GLB = os.path.join(ROOT, "santa_coder.glb")
-FBX = os.path.join(ROOT, "santa_coder.fbx")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GLB = os.path.join(ROOT, "santa_coder_gray.glb")
+FBX = os.path.join(ROOT, "santa_coder_gray.fbx")
 
 mesh_ob = bpy.data.objects["SantaCoder"]
 rig = bpy.data.objects["SantaCoder_Rig"]

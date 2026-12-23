@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 
-ROOT = "/home/m/projects/web-games/santa-coder"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREV = os.path.join(ROOT, "previews")
 
 SHEET_BG = (239, 232, 220)
@@ -15,17 +15,17 @@ FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 TURN_TILES = [
-    ("final_front.png", "FRONT"),
-    ("final_threequarter.png", "THREE-QUARTER"),
-    ("final_side.png", "SIDE"),
-    ("final_back.png", "BACK"),
-    ("final_silhouette_front.png", "PURE SILHOUETTE  /  FRONT"),
-    ("final_silhouette_threequarter.png", "PURE SILHOUETTE  /  THREE-QUARTER"),
+    ("gray_front.png", "FRONT"),
+    ("gray_threequarter.png", "THREE-QUARTER"),
+    ("gray_side.png", "SIDE"),
+    ("gray_back.png", "BACK"),
+    ("gray_silhouette_front.png", "PURE SILHOUETTE  /  FRONT"),
+    ("gray_silhouette_threequarter.png", "PURE SILHOUETTE  /  THREE-QUARTER"),
 ]
 POSE_TILES = [
-    ("final_pose_A.png", "A  ·  HANDS OUT + HEAD TURN"),
-    ("final_pose_B.png", "B  ·  FEET APART / KICK + HAND OFFSET"),
-    ("final_pose_C.png", "C  ·  BODY LEAN + HAND WAVE"),
+    ("gray_pose_A.png", "A  ·  HANDS OUT + HEAD TURN"),
+    ("gray_pose_B.png", "B  ·  FEET APART / KICK + HAND OFFSET"),
+    ("gray_pose_C.png", "C  ·  BODY LEAN + HAND WAVE"),
 ]
 
 
@@ -59,16 +59,16 @@ def make_sheet(out_name, title, suffix, subtitle, tiles, tile_w, tile_h, cols, r
 
 
 make_sheet(
-    "final_turnaround.png",
-    "SANTA CODER",
-    "final asset  ·  game ready",
-    "454 triangles  ·  267 vertices  ·  8 flat materials  ·  7-bone rigid float rig  ·  no moustache  ·  no beard tufts  ·  slightly bigger ball feet",
+    "gray_turnaround.png",
+    "SANTA CODER  /  GRAY",
+    "final asset  ·  head-only variant",
+    "400 triangles  ·  240 vertices  ·  8 flat materials  ·  7-bone rigid float rig  ·  gray hair + black moustache  ·  no glasses  ·  no beard  ·  body identical to Santa Coder",
     TURN_TILES, 600, 800, 3, 2,
 )
 
 make_sheet(
-    "final_rig_poses.png",
-    "SANTA CODER",
+    "gray_rig_poses.png",
+    "SANTA CODER  /  GRAY",
     "rig test  ·  rigid 1.0 weights  ·  1 bone per island",
     "Body moves the whole puppet; Head, Hand.L, Hand.R, Foot.L and Foot.R follow Body. No vertex is shared between islands, so there is no stretching, collapsing or pinching.",
     POSE_TILES, 600, 750, 3, 1, label_size=17,

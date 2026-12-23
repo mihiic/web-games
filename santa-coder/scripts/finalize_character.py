@@ -1,16 +1,17 @@
-"""Finalize Santa Coder: approved silhouette -> production mesh, materials, UVs, rig.
+"""Finalize Santa Coder GRAY variant: approved head-only variant -> game-ready mesh.
 
-Run INSIDE Blender after build_silhouette.py (which leaves the 24 approved parts
-in the scene, with the moustache already removed).
+Run INSIDE Blender after build_silhouette.py (gray worktree version: gray hair,
+black moustache, no glasses, no beard; body identical to the base character).
 
 Steps (post-approval production phase):
-  1. replace blockout tints with the final material set
+  1. replace blockout tints with the final material set (8 mats: M_HairGray
+     replaces M_EyeBlack; eyes and moustache share M_Charcoal)
   2. assign rigid vertex groups, join into one game-ready mesh
   3. normals / cleanup / triangulation
   4. UV unwrap (Smart UV Project; flat colours need no texture atlas)
   5. build the Rayman-style float rig and rigid-skin the mesh
   6. verify weights + run a rigid deformation check
-  7. save santa_coder_final.blend
+  7. save santa_coder_gray_final.blend
 """
 import bpy
 import bmesh
@@ -19,23 +20,23 @@ import os
 from collections import defaultdict
 from mathutils import Vector, Matrix
 
-ROOT = "/home/m/projects/web-games/santa-coder"
-FINAL_BLEND = os.path.join(ROOT, "santa_coder_final.blend")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FINAL_BLEND = os.path.join(ROOT, "santa_coder_gray_final.blend")
 SIL_COL = "SantaCoder_SILHOUETTE"
 
 # ---------------------------------------------------------------------------
-# final material palette (matches the warm faceted style reference)
+# final material palette (warm faceted style reference; 8 materials total)
 # ---------------------------------------------------------------------------
 FINAL_MATS = {
     # key: (final name, hex, roughness, metallic)
     "red":   ("M_CoatRed",    "#A9272C", 0.82, 0.00),
     "white": ("M_FurCream",   "#EDE4D5", 0.92, 0.00),
-    "beard": ("M_BeardBrown", "#6D4325", 0.86, 0.00),
+    "beard": ("M_BeardBrown", "#6D4325", 0.86, 0.00),  # eyebrows only in this variant
     "skin":  ("M_SkinWarm",   "#D49B75", 0.76, 0.00),
     "nose":  ("M_NoseRose",   "#C36C56", 0.76, 0.00),
-    "coal":  ("M_Charcoal",   "#241F1C", 0.62, 0.00),
+    "coal":  ("M_Charcoal",   "#241F1C", 0.62, 0.00),  # belt, feet, eyes, moustache
     "gold":  ("M_Brass",      "#D2A045", 0.36, 0.55),
-    "eye":   ("M_EyeBlack",   "#14110F", 0.30, 0.00),
+    "hair":  ("M_HairGray",   "#9A9691", 0.86, 0.00),  # replaces M_EyeBlack in this variant
 }
 
 BODY_PARTS = {"Torso_Cube", "Coat_HemTrim", "Belt", "Belt_Buckle", "Belt_BuckleInset", "Coat_Collar"}
@@ -79,7 +80,8 @@ def make_final_mat(name, hex_col, roughness, metallic):
     m.diffuse_color = col
     m.roughness = roughness
     m.metallic = metallic
-    m.use_backface_culling = True
+    # hair cap is an open shell hugging the head -> keep it double-sided
+    m.use_backface_culling = name != "M_HairGray"
     return m
 
 
@@ -94,10 +96,16 @@ def main():
         raise RuntimeError("Run build_silhouette.py first; collection not found: " + SIL_COL)
     # only keep the approved parts from this collection
     parts = [ob for ob in col.objects if ob.type == "MESH"]
-    if any(ob.name.startswith("Moustache") for ob in parts):
-        raise RuntimeError("Moustache (brkovi) must not be present in the approved final model")
+    if any(ob.name.startswith("Glasses") for ob in parts):
+        raise RuntimeError("Glasses must NOT be present in the gray variant")
+    if any(ob.name == "Beard" for ob in parts):
+        raise RuntimeError("Brown beard must NOT be present in the approved gray variant")
     if any(ob.name.startswith("Beard_Tuft") for ob in parts):
-        raise RuntimeError("Beard side tufts (rogovi) must not be present in the approved final model")
+        raise RuntimeError("Beard side tufts (rogovi) must NOT be present")
+    if not any(ob.name.startswith("Moustache") for ob in parts):
+        raise RuntimeError("Black moustache parts missing from the gray variant")
+    if not any(ob.name.startswith("Hair_") for ob in parts):
+        raise RuntimeError("Gray hair parts missing from the gray variant")
     if not parts:
         raise RuntimeError("No parts found")
 
@@ -275,8 +283,8 @@ def main():
         if m.users == 0 or m.name.startswith("BLK_"):
             bpy.data.materials.remove(m)
 
-    scene["character_name"] = "Santa Coder"
-    scene["character_stage"] = "FINAL - no moustache, no beard tufts, slightly bigger ball feet, rigid float rig"
+    scene["character_name"] = "Santa Coder Gray"
+    scene["character_stage"] = "FINAL GRAY VARIANT - head-only change: gray hair, black moustache, no glasses, no beard; rigid float rig"
     scene["character_tri_count"] = tri_count(me)
     scene["character_vert_count"] = len(me.vertices)
     scene["character_material_count"] = len(used_mats)

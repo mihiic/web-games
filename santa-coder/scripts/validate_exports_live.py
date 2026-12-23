@@ -7,9 +7,9 @@ import bpy
 import os
 import json
 
-ROOT = "/home/m/projects/web-games/santa-coder"
-GLB = os.path.join(ROOT, "santa_coder.glb")
-FBX = os.path.join(ROOT, "santa_coder.fbx")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GLB = os.path.join(ROOT, "santa_coder_gray.glb")
+FBX = os.path.join(ROOT, "santa_coder_gray.fbx")
 
 
 def inspect(label, objects):
@@ -68,6 +68,6 @@ fbx_objs = [o for o in bpy.data.objects if o not in before]
 fbx = inspect("FBX", fbx_objs)
 remove_new(before)
 
-with open(os.path.join(ROOT, "export_validation.json"), "w") as f:
+with open(os.path.join(ROOT, "export_validation_gray.json"), "w") as f:
     json.dump({"glb": glb, "fbx": fbx}, f, indent=2, ensure_ascii=False)
-print("WROTE export_validation.json")
+print("WROTE export_validation_gray.json")

@@ -12,9 +12,11 @@ import math
 import os
 from mathutils import Vector, Matrix, Euler
 
-ROOT = "/home/m/projects/web-games/santa-coder"
+# worktree-safe paths: scripts live in <santa-coder>/scripts/
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COL_NAME = "SantaCoder_SILHOUETTE"
-BLEND_PATH = os.path.join(ROOT, "santa_coder_silhouette.blend")
+# gray head-variant copy; the main-branch Santa Coder files are left untouched
+BLEND_PATH = os.path.join(ROOT, "santa_coder_gray_silhouette.blend")
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -42,18 +44,13 @@ def make_flat_mat(name, hex_col, roughness=0.75, metallic=0.0):
 # simple flat readability tints (NOT production materials)
 TINTS = {
     "red": ("#B52A2E", 0.78, 0.0),
-    "red_dark": ("#7C1C21", 0.80, 0.0),
     "white": ("#EDE6DA", 0.85, 0.0),
-    "coal": ("#272321", 0.65, 0.0),
+    "coal": ("#272321", 0.65, 0.0),   # belt, buckle inset, feet, EYES, MOUSTACHE
     "skin": ("#D7A07B", 0.80, 0.0),
     "nose": ("#C7735C", 0.80, 0.0),
     "gold": ("#D6A13D", 0.42, 0.55),
-    "slate": ("#3A4650", 0.55, 0.15),
-    "screen": ("#9CC2CB", 0.30, 0.0),
-    "mug": ("#A9272B", 0.65, 0.0),
-    "coffee": ("#40261A", 0.55, 0.0),
     "beard": ("#6E452A", 0.82, 0.0),
-    "eye": ("#191513", 0.42, 0.0),
+    "hair": ("#9B9792", 0.86, 0.0),   # GRAY hair
 }
 
 MATS = {}
@@ -152,6 +149,45 @@ def band(name, mat, section, sides=8, phase=None, xform=None):
             k = (j + 1) % sides
             bm.faces.new((loops[i][j], loops[i][k], loops[i + 1][k], loops[i + 1][j]))
     return finish(name, bm, mat, xform=xform)
+
+
+def hair_cap(name, mat, center, radii, sides=12, front_deg=44.0, side_deg=84.0,
+             back_deg=122.0, levels=(0.36, 0.72, 1.0)):
+    """Faceted hair cap on a head ellipsoid. The hairline sits high on the forehead
+    (front_deg), drops past the temples (side_deg) and reaches the nape (back_deg)."""
+    cx, cy, cz = center
+    rx, ry, rz = radii
+    bm = bmesh.new()
+    top = bm.verts.new((cx, cy, cz + rz))
+    rings = []
+    for t in levels:
+        loop = []
+        for j in range(sides):
+            theta = -math.pi / 2.0 + 2.0 * math.pi * j / sides
+            f = -math.sin(theta)              # +1 at the front (-Y), -1 at the back (+Y)
+            if f >= 0.0:
+                phi_max = math.radians(side_deg + (front_deg - side_deg) * f)
+            else:
+                phi_max = math.radians(side_deg + (back_deg - side_deg) * (-f))
+            phi = t * phi_max
+            sp, cp = math.sin(phi), math.cos(phi)
+            loop.append(bm.verts.new((cx + rx * sp * math.cos(theta),
+                                      cy + ry * sp * math.sin(theta),
+                                      cz + rz * cp)))
+        rings.append(loop)
+    for j in range(sides):
+        bm.faces.new((top, rings[0][j], rings[0][(j + 1) % sides]))
+    for k in range(len(rings) - 1):
+        for j in range(sides):
+            j2 = (j + 1) % sides
+            bm.faces.new((rings[k][j], rings[k + 1][j], rings[k + 1][j2], rings[k][j2]))
+    # close the open hairline with a hidden fan tucked inside the head, so the
+    # mesh stays watertight (0 non-manifold edges) for game-engine use
+    inner = bm.verts.new((cx, cy, cz + 0.04))
+    last = rings[-1]
+    for j in range(sides):
+        bm.faces.new((last[j], last[(j + 1) % sides], inner))
+    return finish(name, bm, mat)
 
 
 def partial_shell(name, mat, rings, theta_start, theta_end, steps, xform=None):
@@ -332,45 +368,40 @@ def build():
     objs.append(box("Belt_BuckleInset", "coal", (0.0, -0.157, 0.520), (0.044, 0.010, 0.034)))
     objs.append(box("Coat_Collar", "white", (0.0, 0.000, 0.690), (0.290, 0.215, 0.075)))
 
-    # ---------------- GIANT BALD HEAD (#1 proportions) ----------------
+    # ---------------- GIANT HEAD — GRAY VARIANT (#1 proportions) ----------------
+    # RULE: only the head changes; body, hands, feet and proportions stay identical.
     # face parts are modelled in the old reference coordinates and scaled up together
     M_head = (Matrix.Translation((0.0, 0.0, 1.150)) @ Matrix.Scale(1.58, 4)
               @ Matrix.Translation((0.0, 0.0, -1.620)))
     objs.append(ico("Head", "skin", (0.0, 0.0, 1.620), (0.290, 0.270, 0.280), subdiv=2, xform=M_head))
     objs.append(ico("Nose", "nose", (0.0, -0.300, 1.603), (0.068, 0.082, 0.062), subdiv=1, xform=M_head))
 
-    # big faceted BROWN beard (shortened so the tiny belt/buckle stay readable)
-    beard_rings = [
-        R(1.665, 0.250, 0.240, cy=0.015, ryf=0.240, ryb=0.235),
-        R(1.575, 0.300, 0.270, cy=-0.015, ryf=0.300, ryb=0.265),
-        R(1.450, 0.250, 0.235, cy=-0.055, ryf=0.305, ryb=0.215),
-        R(1.370, 0.145, 0.145, cy=-0.070, ryf=0.225, ryb=0.135),
-    ]
-    objs.append(lathe("Beard", "beard", beard_rings, sides=8, cap_bottom=True, cap_top=True,
-                      tip=(0.0, -0.170, 1.280), xform=M_head))
-    # NOTE: side beard tufts ("horns") and moustache (brkovi) were intentionally
-    # removed at the user's request. Do not add them back - see README.md.
+    # NO beard in this variant ("makni bradu smedu"): the lower face stays bare skin
+    # and the white collar sits directly under the big chin.
+    # (No beard => no side tufts / "horns" either; those stay forbidden.)
 
-    # eyes: faceted black diamonds
-    objs.append(octa("Eye_L", "eye", (0.118, -0.258, 1.675), (0.038, 0.026, 0.042), xform=M_head))
-    objs.append(octa("Eye_R", "eye", (-0.118, -0.258, 1.675), (0.038, 0.026, 0.042), xform=M_head))
+    # GRAY hair: faceted cap + one swept-up quiff (visible in the silhouette)
+    objs.append(hair_cap("Hair_Gray", "hair", (0.0, 0.0, 1.150), (0.505, 0.482, 0.495)))
+    objs.append(prism("Hair_Quiff", "hair", (0.0, -0.21, 1.565), (0.110, -0.08, 1.710),
+                      0.125, 0.052, sides=4, phase=math.pi / 4, aspect=1.10, up_ref=(0, 0, 1)))
 
-    # bushy brown eyebrows (asymmetric for a curious coder expression)
+    # BLACK moustache: two tapered wedges under the nose, flicking outward and up
+    objs.append(prism("Moustache_L", "coal", (0.020, -0.338, 1.572), (0.250, -0.272, 1.600),
+                      0.050, 0.014, sides=4, phase=math.pi / 4, aspect=1.15, xform=M_head))
+    objs.append(prism("Moustache_R", "coal", (-0.020, -0.338, 1.572), (-0.250, -0.272, 1.600),
+                      0.050, 0.014, sides=4, phase=math.pi / 4, aspect=1.15, xform=M_head))
+
+    # eyes: faceted black diamonds (no glasses in this variant)
+    objs.append(octa("Eye_L", "coal", (0.118, -0.258, 1.675), (0.038, 0.026, 0.042), xform=M_head))
+    objs.append(octa("Eye_R", "coal", (-0.118, -0.258, 1.675), (0.038, 0.026, 0.042), xform=M_head))
+
+    # bushy brown eyebrows (asymmetric for a curious expression)
     objs.append(box("Brow_L", "beard", (0.128, -0.218, 1.772), (0.150, 0.058, 0.050),
                     euler=(0.0, math.radians(-7.0), 0.0), xform=M_head))
     objs.append(box("Brow_R", "beard", (-0.128, -0.218, 1.772), (0.150, 0.058, 0.050),
                     euler=(0.0, math.radians(4.0), 0.0), xform=M_head))
 
-    # square coder glasses
-    gy = -0.335
-    gz = 1.680
-    objs.append(rect_ring("Glasses_Rim_L", "coal", (0.128, gy, gz), 0.175, 0.135, 0.022, 0.030, xform=M_head))
-    objs.append(rect_ring("Glasses_Rim_R", "coal", (-0.128, gy, gz), 0.175, 0.135, 0.022, 0.030, xform=M_head))
-    objs.append(box("Glasses_Bridge", "coal", (0.0, gy, gz + 0.018), (0.060, 0.030, 0.022), xform=M_head))
-    objs.append(prism("Glasses_Temple_L", "coal", (0.214, gy + 0.005, gz + 0.022), (0.276, -0.035, gz + 0.014),
-                      0.012, 0.012, sides=4, phase=math.pi / 4, aspect=1.15, xform=M_head))
-    objs.append(prism("Glasses_Temple_R", "coal", (-0.214, gy + 0.005, gz + 0.022), (-0.276, -0.035, gz + 0.014),
-                      0.012, 0.012, sides=4, phase=math.pi / 4, aspect=1.15, xform=M_head))
+    # NO GLASSES in this head variant (rect_ring / temples removed)
 
     # ---------------- FLOATING HANDS: TWO SMALL WHITE BALLS ----------------
     objs.append(ico("Hand_L_Ball", "white", (0.292, -0.015, 0.490), (0.068, 0.068, 0.068), subdiv=1))
@@ -412,7 +443,7 @@ TOTAL_TRIS = report(OBJECTS)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 1.0
-scene["character_stage"] = "SILHOUETTE_BLOCKOUT v3 - chibi #1 proportions: giant bald head, tiny cube body, brown beard, ball hands, ball feet, no props - awaiting user approval"
+scene["character_stage"] = "GRAY VARIANT silhouette blockout - head-only variant approved by user: gray hair, black moustache, no glasses, no beard"
 scene["character_name"] = "Santa Coder"
 scene["character_tri_count"] = TOTAL_TRIS
 
