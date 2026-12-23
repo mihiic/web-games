@@ -1,4 +1,4 @@
-"""Fast Workbench previews + rig pose tests for the final asset.
+"""Fast Workbench previews + rig pose tests for the LIGHT variant final asset.
 
 No look-dev: plain, accurate Workbench renders used for the README turnaround
 and the rigid-skin proof sheet. Does NOT modify the saved final .blend.
@@ -8,7 +8,7 @@ import math
 import os
 from mathutils import Vector
 
-ROOT = "/home/m/projects/web-games/santa-coder"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "previews")
 os.makedirs(OUT, exist_ok=True)
 TECH_COL = "PREVIEW_FinalTech"
@@ -122,14 +122,14 @@ def setup_silhouette():
     sh.show_object_outline = False
 
 
-CENTER = Vector((0.0, -0.055, 0.80))
+CENTER = Vector((0.0, -0.055, 0.91))
 VIEWS = {
-    "front": dict(loc=(0.0, -9.0, 0.80), target=CENTER, ortho=1.82),
-    "threequarter": dict(loc=(4.75, -7.25, 2.32), target=CENTER, ortho=1.86),
-    "side": dict(loc=(9.0, -0.055, 0.80), target=CENTER, ortho=1.82),
-    "back": dict(loc=(0.0, 9.0, 0.80), target=CENTER, ortho=1.82),
-    "silhouette_front": dict(loc=(0.0, -9.0, 0.80), target=CENTER, ortho=1.82),
-    "silhouette_threequarter": dict(loc=(4.75, -7.25, 2.32), target=CENTER, ortho=1.86),
+    "front": dict(loc=(0.0, -9.0, 0.91), target=CENTER, ortho=2.12),
+    "threequarter": dict(loc=(5.10, -7.80, 2.60), target=CENTER, ortho=2.16),
+    "side": dict(loc=(9.0, -0.055, 0.91), target=CENTER, ortho=2.12),
+    "back": dict(loc=(0.0, 9.0, 0.91), target=CENTER, ortho=2.12),
+    "silhouette_front": dict(loc=(0.0, -9.0, 0.91), target=CENTER, ortho=2.12),
+    "silhouette_threequarter": dict(loc=(5.10, -7.80, 2.60), target=CENTER, ortho=2.16),
 }
 
 reset_pose()
@@ -138,14 +138,14 @@ reset_pose()
 setup_clay()
 for name in ("front", "threequarter", "side", "back"):
     set_camera(**VIEWS[name])
-    scene.render.filepath = os.path.join(OUT, f"final_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"light_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 
 setup_silhouette()
 for name in ("silhouette_front", "silhouette_threequarter"):
     set_camera(**VIEWS[name])
-    scene.render.filepath = os.path.join(OUT, f"final_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"light_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 
@@ -176,11 +176,11 @@ POSES = {
 setup_clay()
 scene.render.resolution_x = 720
 scene.render.resolution_y = 900
-POSE_CENTER = Vector((0.0, -0.055, 0.88))
-set_camera((4.75, -7.25, 2.40), POSE_CENTER, 2.16)
+POSE_CENTER = Vector((0.0, -0.055, 0.98))
+set_camera((5.10, -7.80, 2.64), POSE_CENTER, 2.32)
 for name, pose in POSES.items():
     apply_pose(pose)
-    scene.render.filepath = os.path.join(OUT, f"final_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"light_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 

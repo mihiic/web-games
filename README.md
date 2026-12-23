@@ -2,6 +2,32 @@
 
 Mali top-down 3D prototip u duhu [GAME_DESIGN.md](./GAME_DESIGN.md): božićna radionica na Sjevernom polu zamišljena kao ured frontend tima. Za sada je u fokusu **kretanje i skok**, a scena je svedena na **beskrajni korporativni pod (jednobojni tepih), saonice i igrača**.
 
+## Likovi i character style guide
+
+> **Pravilo projekta:** svi budući likovi MORAJU slijediti pravila iz [santa-coder/README.md](santa-coder/README.md). Tijelo, kocka, loptice i proporcije su zaključani — po varijanti se mijenja samo glava, i to samo na izričit zahtjev.
+
+- **#1 chibi proporcije:** ogromna glava (≈55 % visine, ~2,5× širina tijela) + sićušno kockasto tijelo.
+- **Ruke = samo bijele loptice**, **stopala = samo tamne loptice**; sve lebdi odvojeno od tijela. Nema ruku, nogu, prstiju, čizama ni rekvizita.
+- **Izrazito low poly:** 350–600 trokuta, flat shading, najviše 8 flat materijala, bez tekstura.
+- **Proces:** prije finala obavezno odobrenje siluete (front, 3/4, side, back i čista silueta).
+
+Odobrene varijante (modeli, GLB/FBX exporti, previewi i puni opis su u [santa-coder/](santa-coder/)):
+
+| Varijanta | Glava | Tris | Datoteke |
+| --- | --- | --- | --- |
+| **Santa Coder — Base** | ćelav, smeđa brada, kvadratne naočale | 454 | `santa_coder.*` |
+| **Santa Coder — Gray** | sijeda kosa, crni brkovi, bez naočala i brade | 400 | `santa_coder_gray.*` |
+| **Santa Coder — Fade** | muška frizura (tamni top + fade strane), bez brade, brkova i naočala | 436 | `santa_coder_fade.*` |
+| **Santa Coder — Light** | ista frizura kao Fade, svjetlija kosa | 436 | `santa_coder_light.*` |
+
+![Santa Coder — Base](santa-coder/previews/final_turnaround.png)
+
+![Santa Coder — Gray](santa-coder/previews/gray_turnaround.png)
+
+![Santa Coder — Fade](santa-coder/previews/fade_turnaround.png)
+
+![Santa Coder — Light](santa-coder/previews/light_turnaround.png)
+
 ## Pokretanje
 
 ```bash

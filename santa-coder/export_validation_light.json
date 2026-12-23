@@ -1,0 +1,143 @@
+{
+  "glb": {
+    "label": "GLB",
+    "meshes": 1,
+    "armatures": 1,
+    "mesh_name": "SantaCoder.001",
+    "tris": 436,
+    "verts": 1188,
+    "materials": [
+      "M_CoatRed.001",
+      "M_FurCream.001",
+      "M_Charcoal.001",
+      "M_Brass.001",
+      "M_SkinWarm.001",
+      "M_NoseRose.001",
+      "M_HairFadeLight.001",
+      "M_HairLight.001"
+    ],
+    "uv_layers": [
+      "UVMap"
+    ],
+    "vertex_groups": [
+      "Root",
+      "Body",
+      "Foot.L",
+      "Foot.R",
+      "Hand.L",
+      "Hand.R",
+      "Head"
+    ],
+    "modifiers": [
+      [
+        "ARMATURE",
+        "SantaCoder_Rig.001"
+      ]
+    ],
+    "dimensions": [
+      1.006,
+      1.052,
+      1.772
+    ],
+    "smooth_faces": 6,
+    "bounds_min": [
+      -0.503,
+      -0.584,
+      -0.0
+    ],
+    "bounds_max": [
+      0.503,
+      0.468,
+      1.772
+    ],
+    "armature_name": "SantaCoder_Rig.001",
+    "bones": [
+      "Root",
+      "Body",
+      "Foot.L",
+      "Foot.R",
+      "Hand.L",
+      "Hand.R",
+      "Head"
+    ],
+    "bone_parents": {
+      "Root": null,
+      "Body": "Root",
+      "Foot.L": "Body",
+      "Foot.R": "Body",
+      "Hand.L": "Body",
+      "Hand.R": "Body",
+      "Head": "Body"
+    }
+  },
+  "fbx": {
+    "label": "FBX",
+    "meshes": 1,
+    "armatures": 1,
+    "mesh_name": "SantaCoder.001",
+    "tris": 436,
+    "verts": 257,
+    "materials": [
+      "M_CoatRed.002",
+      "M_FurCream.002",
+      "M_Charcoal.002",
+      "M_Brass.002",
+      "M_SkinWarm.002",
+      "M_NoseRose.002",
+      "M_HairFadeLight.002",
+      "M_HairLight.002"
+    ],
+    "uv_layers": [
+      "UVMap"
+    ],
+    "vertex_groups": [
+      "Body",
+      "Head",
+      "Hand.L",
+      "Hand.R",
+      "Foot.L",
+      "Foot.R"
+    ],
+    "modifiers": [
+      [
+        "ARMATURE",
+        "SantaCoder_Rig.001"
+      ]
+    ],
+    "dimensions": [
+      1.006,
+      1.052,
+      1.772
+    ],
+    "smooth_faces": 0,
+    "bounds_min": [
+      -0.503,
+      -0.584,
+      -0.0
+    ],
+    "bounds_max": [
+      0.503,
+      0.468,
+      1.772
+    ],
+    "armature_name": "SantaCoder_Rig.001",
+    "bones": [
+      "Root",
+      "Body",
+      "Head",
+      "Hand.L",
+      "Hand.R",
+      "Foot.L",
+      "Foot.R"
+    ],
+    "bone_parents": {
+      "Root": null,
+      "Body": "Root",
+      "Head": "Body",
+      "Hand.L": "Body",
+      "Hand.R": "Body",
+      "Foot.L": "Body",
+      "Foot.R": "Body"
+    }
+  }
+}
