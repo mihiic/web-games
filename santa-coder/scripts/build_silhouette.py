@@ -16,7 +16,7 @@ from mathutils import Vector, Matrix, Euler
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COL_NAME = "SantaCoder_SILHOUETTE"
 # gray head-variant copy; the main-branch Santa Coder files are left untouched
-BLEND_PATH = os.path.join(ROOT, "santa_coder_fade_silhouette.blend")
+BLEND_PATH = os.path.join(ROOT, "santa_coder_light_silhouette.blend")
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -49,8 +49,8 @@ TINTS = {
     "skin": ("#D7A07B", 0.80, 0.0),
     "nose": ("#C7735C", 0.80, 0.0),
     "gold": ("#D6A13D", 0.42, 0.55),
-    "hair_dark": ("#3D2B22", 0.82, 0.0),   # long top hair + eyebrows
-    "hair_fade": ("#8E7767", 0.90, 0.0),   # short faded sides / back
+    "hair_dark": ("#9C7752", 0.82, 0.0),   # LIGHT brown top hair + eyebrows
+    "hair_fade": ("#C6AE95", 0.90, 0.0),   # light faded sides / back
 }
 
 MATS = {}
@@ -444,7 +444,7 @@ TOTAL_TRIS = report(OBJECTS)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 1.0
-scene["character_stage"] = "FADE VARIANT silhouette blockout - head-only variant: men's fade haircut, no beard, no moustache, no glasses - awaiting user approval"
+scene["character_stage"] = "LIGHT VARIANT silhouette blockout - same fade haircut as Fade, but with LIGHTER hair; no beard, no moustache, no glasses"
 scene["character_name"] = "Santa Coder"
 scene["character_tri_count"] = TOTAL_TRIS
 

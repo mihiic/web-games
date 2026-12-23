@@ -10,10 +10,10 @@ Kratki sažetak pravila (detalji su u poveznici iznad):
 
 - **#1 chibi proporcije:** ogromna glava (≈55 % visine, ~2,5× širina tijela), sićušno **kockasto** tijelo.
 - **Ruke = samo bijele loptice**, **stopala = samo tamne loptice**; sve lebdi odvojeno od tijela. Nema ruku, nogu, prstiju ni cipela.
-- **Tijelo se ne mijenja između varijanti.** Mijenja se samo glava; odobrene varijante: **Gray** (sijeda kosa, crni brkovi, bez naočala i brade) i **Fade** (muška frizura — tamni duži top + kratke fade strane, bez brade, brkova i naočala). Tijelo i loptice su svima identični Base liku.
+- **Tijelo se ne mijenja između varijanti.** Mijenja se samo glava; odobrene varijante: **Gray** (sijeda kosa, crni brkovi, bez naočala i brade), **Fade** (muška frizura — tamni duži top + kratke fade strane, bez brade, brkova i naočala) i **Light** (ista frizura kao Fade, ali sa svijetlijom kosom). Tijelo i loptice su svima identični Base liku.
 - **Zadani (Base) lik:** ćelav, smeđa brada, bez brkova, kvadratne naočale. **Bočni šiljci / „rogovi” na bradi su zabranjeni** svim varijantama.
 - **Zabranjeno svim varijantama bez izričitog odobrenja:** kapa, ruke, noge, prsti, čizme, plašt, rep, krila, oružje i rekviziti (laptop, šalica, torba, mobitel…).
-- **Izrazito low poly:** 350–600 trokuta po liku (Base 454, Gray 400, Fade 436), flat shading, bez tekstura, najviše 8 flat materijala.
+- **Izrazito low poly:** 350–600 trokuta po liku (Base 454, Gray 400, Fade 436, Light 436), flat shading, bez tekstura, najviše 8 flat materijala.
 - **Paleta:** topli, prigušeni tonovi u duhu priložene low-poly canyon style slike; paleta i materijali su u [santa-coder/README.md](santa-coder/README.md).
 - **Proces:** prije finala obavezno pokazati front, 3/4, side, back i čistu siluetu (dovoljan je jedan Workbench sheet, bez look-deva) te dobiti izričito odobrenje korisnika. Svaka promjena siluete ili glave vraća na odobrenje.
 
@@ -24,3 +24,5 @@ Kontrolni lik i sve datoteke: [santa-coder/](santa-coder/)
 ![Santa Coder Gray — varijanta](santa-coder/previews/gray_turnaround.png)
 
 ![Santa Coder Fade — varijanta](santa-coder/previews/fade_turnaround.png)
+
+![Santa Coder Light — varijanta](santa-coder/previews/light_turnaround.png)

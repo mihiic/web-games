@@ -1,18 +1,18 @@
-"""Finalize Santa Coder FADE variant: approved head-only variant -> game-ready mesh.
+"""Finalize Santa Coder LIGHT variant: approved head-only variant -> game-ready mesh.
 
-Run INSIDE Blender after build_silhouette.py (fade worktree version: men's fade
-haircut with a long dark top, no beard, no moustache, no glasses; body identical
-to the base character).
+Run INSIDE Blender after build_silhouette.py (light worktree version: the same men's fade
+haircut as Fade, but in lighter hair tones; no beard, no moustache, no glasses;
+body identical to the base character).
 
 Steps (post-approval production phase):
-  1. replace blockout tints with the final material set (8 mats: M_HairDark +
-     M_HairFade replace M_EyeBlack + M_HairGray; eyes share M_Charcoal)
+  1. replace blockout tints with the final material set (8 mats: M_HairLight +
+     M_HairFadeLight replace M_EyeBlack + M_HairGray; eyes share M_Charcoal)
   2. assign rigid vertex groups, join into one game-ready mesh
   3. normals / cleanup / triangulation
   4. UV unwrap (Smart UV Project; flat colours need no texture atlas)
   5. build the Rayman-style float rig and rigid-skin the mesh
   6. verify weights + run a rigid deformation check
-  7. save santa_coder_fade_final.blend
+  7. save santa_coder_light_final.blend
 """
 import bpy
 import bmesh
@@ -22,7 +22,7 @@ from collections import defaultdict
 from mathutils import Vector, Matrix
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FINAL_BLEND = os.path.join(ROOT, "santa_coder_fade_final.blend")
+FINAL_BLEND = os.path.join(ROOT, "santa_coder_light_final.blend")
 SIL_COL = "SantaCoder_SILHOUETTE"
 
 # ---------------------------------------------------------------------------
@@ -36,8 +36,8 @@ FINAL_MATS = {
     "nose":      ("M_NoseRose", "#C36C56", 0.76, 0.00),
     "coal":      ("M_Charcoal", "#241F1C", 0.62, 0.00),  # belt, feet, eyes
     "gold":      ("M_Brass",    "#D2A045", 0.36, 0.55),
-    "hair_dark": ("M_HairDark", "#3D2B22", 0.82, 0.00),  # top hair + eyebrows
-    "hair_fade": ("M_HairFade", "#8E7767", 0.90, 0.00),  # short faded sides / back
+    "hair_dark": ("M_HairLight",     "#9C7752", 0.82, 0.00),  # light-brown top hair + eyebrows
+    "hair_fade": ("M_HairFadeLight", "#C6AE95", 0.90, 0.00),  # light faded sides / back
 }
 
 BODY_PARTS = {"Torso_Cube", "Coat_HemTrim", "Belt", "Belt_Buckle", "Belt_BuckleInset", "Coat_Collar"}
@@ -285,8 +285,8 @@ def main():
         if m.users == 0 or m.name.startswith("BLK_"):
             bpy.data.materials.remove(m)
 
-    scene["character_name"] = "Santa Coder Fade"
-    scene["character_stage"] = "FINAL FADE VARIANT - head-only change: men's fade haircut (long dark top, faded sides/back), no beard, no moustache, no glasses; rigid float rig"
+    scene["character_name"] = "Santa Coder Light"
+    scene["character_stage"] = "FINAL LIGHT VARIANT - head-only change: men's fade haircut in LIGHTER hair (light-brown top, light faded sides/back), no beard, no moustache, no glasses; rigid float rig"
     scene["character_tri_count"] = tri_count(me)
     scene["character_vert_count"] = len(me.vertices)
     scene["character_material_count"] = len(used_mats)

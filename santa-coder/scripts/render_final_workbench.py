@@ -1,4 +1,4 @@
-"""Fast Workbench previews + rig pose tests for the FADE variant final asset.
+"""Fast Workbench previews + rig pose tests for the LIGHT variant final asset.
 
 No look-dev: plain, accurate Workbench renders used for the README turnaround
 and the rigid-skin proof sheet. Does NOT modify the saved final .blend.
@@ -138,14 +138,14 @@ reset_pose()
 setup_clay()
 for name in ("front", "threequarter", "side", "back"):
     set_camera(**VIEWS[name])
-    scene.render.filepath = os.path.join(OUT, f"fade_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"light_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 
 setup_silhouette()
 for name in ("silhouette_front", "silhouette_threequarter"):
     set_camera(**VIEWS[name])
-    scene.render.filepath = os.path.join(OUT, f"fade_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"light_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 
@@ -180,7 +180,7 @@ POSE_CENTER = Vector((0.0, -0.055, 0.98))
 set_camera((5.10, -7.80, 2.64), POSE_CENTER, 2.32)
 for name, pose in POSES.items():
     apply_pose(pose)
-    scene.render.filepath = os.path.join(OUT, f"fade_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"light_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 

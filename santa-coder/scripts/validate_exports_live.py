@@ -8,8 +8,8 @@ import os
 import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GLB = os.path.join(ROOT, "santa_coder_fade.glb")
-FBX = os.path.join(ROOT, "santa_coder_fade.fbx")
+GLB = os.path.join(ROOT, "santa_coder_light.glb")
+FBX = os.path.join(ROOT, "santa_coder_light.fbx")
 
 
 def inspect(label, objects):
@@ -68,6 +68,6 @@ fbx_objs = [o for o in bpy.data.objects if o not in before]
 fbx = inspect("FBX", fbx_objs)
 remove_new(before)
 
-with open(os.path.join(ROOT, "export_validation_fade.json"), "w") as f:
+with open(os.path.join(ROOT, "export_validation_light.json"), "w") as f:
     json.dump({"glb": glb, "fbx": fbx}, f, indent=2, ensure_ascii=False)
-print("WROTE export_validation_fade.json")
+print("WROTE export_validation_light.json")

@@ -10,7 +10,9 @@
 
 ![Santa Coder Fade — varijanta s muškom frizurom, bez brade i brkova](previews/fade_turnaround.png)
 
-**Santa Coder** je Rayman-style chibi programer u božićnom odijelu: ogromna glava, sićušno crveno kockasto tijelo, leteće loptice umjesto ruku i stopala. **Base** lik je ćelav, sa smeđom bradom i kvadratnim naočalama. **Gray** varijanta ima sijedu kosu, crne brkove, bez naočala i bez brade. **Fade** varijanta ima normalnu mušku frizuru (tamni duži top + kratke fade strane), bez brade, brkova i naočala. Tijelo je svima identično.
+![Santa Coder Light — ista frizura sa svijetlijom kosom](previews/light_turnaround.png)
+
+**Santa Coder** je Rayman-style chibi programer u božićnom odijelu: ogromna glava, sićušno crveno kockasto tijelo, leteće loptice umjesto ruku i stopala. **Base** lik je ćelav, sa smeđom bradom i kvadratnim naočalama. **Gray** varijanta ima sijedu kosu, crne brkove, bez naočala i bez brade. **Fade** varijanta ima normalnu mušku frizuru (tamni duži top + kratke fade strane), bez brade, brkova i naočala. **Light** varijanta je ista ta frizura, ali sa **svijetlijom kosom**. Tijelo je svima identično.
 
 ---
 
@@ -32,7 +34,7 @@
 ### Budžet poligona
 | Dio | Tris |
 | --- | --- |
-| **Ukupno po liku** | **350–600** (Base Santa Coder: **454**, Gray varijanta: **400**, Fade varijanta: **436**) |
+| **Ukupno po liku** | **350–600** (Base Santa Coder: **454**, Gray varijanta: **400**, Fade varijanta: **436**, Light varijanta: **436**) |
 | Fiksni dio: glava (iko sfera, subdiv 2) | 80 |
 | Fiksni dio: nos (iko sfera, subdiv 1) | 20 |
 | Fiksni dio: oči (2 oktaedra) + obrve (2 kutije) | 16 + 24 |
@@ -46,6 +48,7 @@
 | Fade: tamni top (60 + 12 skrivene zatvarajuće lepeze) | 72 |
 | Fade: fade kapa (24 vidljivih + 24 skrivenih) | 48 |
 | Fade: quiff + drugi tuft (2 klina) | 24 |
+| Light: ista geometrija kao Fade, samo svijetlije boje kose | 436 ukupno |
 
 ### Paleta i sjenčanje
 Topli, sunčani, prigušeni tonovi u duhu priložene low-poly canyon style slike (topli kamen, drvo, prigušena božićna crvena). Bez neona i bez plastičnog sjaja.
@@ -63,12 +66,15 @@ Topli, sunčani, prigušeni tonovi u duhu priložene low-poly canyon style slike
 | `M_HairGray` | `#9A9691` | 0.86 | 0.00 | sijeda kosa (samo Gray; zamjenjuje `M_EyeBlack`) |
 | `M_HairDark` | `#3D2B22` | 0.82 | 0.00 | tamni top kose i obrve (samo Fade) |
 | `M_HairFade` | `#8E7767` | 0.90 | 0.00 | kratke fade strane i zatiljak (samo Fade) |
+| `M_HairLight` | `#9C7752` | 0.82 | 0.00 | svijetlosmeđi top kose i obrve (samo Light) |
+| `M_HairFadeLight` | `#C6AE95` | 0.90 | 0.00 | svijetle fade strane i zatiljak (samo Light) |
 
 Svaka varijanta koristi **točno 8 materijala**:
 
 - **Base:** `M_CoatRed`, `M_FurCream`, `M_BeardBrown`, `M_SkinWarm`, `M_NoseRose`, `M_Charcoal`, `M_Brass`, `M_EyeBlack`
 - **Gray:** isto bez `M_EyeBlack`, uz `M_HairGray` (oči i brkovi su u `M_Charcoal`)
 - **Fade:** `M_CoatRed`, `M_FurCream`, `M_SkinWarm`, `M_NoseRose`, `M_Charcoal`, `M_Brass`, `M_HairDark`, `M_HairFade`
+- **Light:** `M_CoatRed`, `M_FurCream`, `M_SkinWarm`, `M_NoseRose`, `M_Charcoal`, `M_Brass`, `M_HairLight`, `M_HairFadeLight`
 
 ---
 
@@ -122,7 +128,25 @@ Odobreno pravilo: **mijenja se samo glava**. Tijelo, ruke-loptice, stopala-lopti
 
 ---
 
-## 5. Tehnikalije i game-ready podaci (Base)
+## 5. Santa Coder Light — odobrena head-only varijanta
+
+Ista geometrija i isti lik kao Fade, samo sa **svijetlijom kosom**. Mijenja se samo glava (boje kose i obrva); tijelo, loptice, kocka, proporcije i rig identični su Base liku.
+
+![Light varijanta — 3/4](previews/light_threequarter.png)
+
+- **Top kose (sada svijetlosmeđi):** `M_HairLight` (`#9C7752`), 72 tris; obrve su također u `M_HairLight`.
+- **Fade kapa (sada svijetlija):** `M_HairFadeLight` (`#C6AE95`), 48 tris.
+- **Quiff + drugi tuft:** `M_HairLight`, 12 + 12 tris.
+- **Lice:** bez brade, bez brkova, bez naočala; oči su crni dijamanti u `M_Charcoal`; nos `M_NoseRose`.
+- **Tijelo:** nepromijenjeno — crvena kocka, bijeli rub/ovratnik, crni remen, mesingana kopča, bijele loptice ruku (r = 0.068) i tamne loptice stopala (r = 0.096).
+- **Dimenzije:** visina 1.772 m, širina 1.006 m, dubina 1.052 m. Origin na tlu između stopala; u Blenderu gleda prema −Y.
+- **Mesh:** 1 objekt `SantaCoder` / `SantaCoder_Mesh`, **436 trokuta**, **257 vrhova**, 436 lica, 0 n-gona, 0 non-manifold rubova, 0 loose vrhova. 8 materijala: `M_CoatRed`, `M_FurCream`, `M_Charcoal`, `M_Brass`, `M_SkinWarm`, `M_NoseRose`, `M_HairFadeLight`, `M_HairLight`.
+- **Rig:** `SantaCoder_Rig`, iste 7 kosti; rigidne težine: `Body` 48, `Head` 161, `Hand.L/R` 12 svaki, `Foot.L/R` 12 svaki.
+- **Export:** `santa_coder_light.glb` i `santa_coder_light.fbx` (samo mesh + rig, Y-up). Round-trip validacija: 1 mesh, 1 armatura, 436 tris, 8 materijala, `UVMap`, 7 kostiju, dimenzije 1.006 × 1.052 × 1.772 m. GLB pri importu ima 1188 vrhova (flat-normal split); FBX ima 257 vrhova.
+
+---
+
+## 6. Tehnikalije i game-ready podaci (Base)
 
 - **Mesh:** jedan objekt `SantaCoder` / mesh `SantaCoder_Mesh`, **454 trokuta**, **267 vrhova**, 454 lica, 0 n-gona, 0 non-manifold rubova, 0 loose vrhova.
 - **Materijali:** 8 flat materijala (tablica gore), svi bez tekstura; `UVMap` postoji (Smart UV Project) za buduće teksture.
@@ -139,7 +163,7 @@ Root
 ```
 
 - **Skinning:** svaki otok (glava + lice, tijelo, svaka loptica) ima **rigidnu težinu 1.0 na točno jednoj kosti**. Nema podijeljenih vrhova između dijelova, pa nema rastezanja, kolapsa ni štipanja. `Body` pomiče cijelu lutku, a pojedine kosti pomiču svoj otok.
-- **Testovi:** programski rigidni deform test i tri renderirane poze — vidi [previews/final_rig_poses.png](previews/final_rig_poses.png) (Base), [previews/gray_rig_poses.png](previews/gray_rig_poses.png) (Gray) i [previews/fade_rig_poses.png](previews/fade_rig_poses.png) (Fade).
+- **Testovi:** programski rigidni deform test i tri renderirane poze — vidi [previews/final_rig_poses.png](previews/final_rig_poses.png) (Base), [previews/gray_rig_poses.png](previews/gray_rig_poses.png) (Gray), [previews/fade_rig_poses.png](previews/fade_rig_poses.png) (Fade) i [previews/light_rig_poses.png](previews/light_rig_poses.png) (Light).
 - **Export (Base):** `santa_coder.glb` (glTF 2.0, Y-up, skin + 8 materijala, 454 tris) i `santa_coder.fbx` (Y-up, armature + mesh, 454 tris). U export ide samo lik — bez svjetala, kamera i pozadine.
 - **Validacija (Base):** GLB i FBX su ponovno uvezeni u čisti Blender; oba imaju 1 mesh, 1 armaturu, 454 tris, 8 materijala, `UVMap`, 7 kostiju i dimenzije 0.899 × 1.011 × 1.592 m. Rezultati su u [export_validation.json](export_validation.json).
 
@@ -149,9 +173,11 @@ Root
 
 ![Fade rig test — tri poze](previews/fade_rig_poses.png)
 
+![Light rig test — tri poze](previews/light_rig_poses.png)
+
 ---
 
-## 6. Datoteke
+## 7. Datoteke
 
 ### Base — Santa Coder
 | Datoteka | Opis |
@@ -185,33 +211,44 @@ Root
 | [santa_coder_fade_silhouette.blend](santa_coder_fade_silhouette.blend) | međukorak: Fade silueta prije finala |
 | [previews/fade_turnaround.png](previews/fade_turnaround.png) | Fade turnaround + čiste siluete |
 | [previews/fade_rig_poses.png](previews/fade_rig_poses.png) | Fade rig test |
-| [scripts/](scripts/) | generator, finalizacija, export i validacija (u ovoj grani grade Fade varijantu) |
+
+### Light varijanta
+| Datoteka | Opis |
+| --- | --- |
+| [santa_coder_light_final.blend](santa_coder_light_final.blend) | finalni Light Blender file: mesh + rig |
+| [santa_coder_light.glb](santa_coder_light.glb) | glTF 2.0 export Light varijante |
+| [santa_coder_light.fbx](santa_coder_light.fbx) | FBX export Light varijante |
+| [export_validation_light.json](export_validation_light.json) | round-trip validacija Light exporta |
+| [santa_coder_light_silhouette.blend](santa_coder_light_silhouette.blend) | međukorak: Light silueta prije finala |
+| [previews/light_turnaround.png](previews/light_turnaround.png) | Light turnaround + čiste siluete |
+| [previews/light_rig_poses.png](previews/light_rig_poses.png) | Light rig test |
+| [scripts/](scripts/) | generator, finalizacija, export i validacija (u ovoj grani grade Light varijantu) |
 
 ---
 
-## 7. Proces rada na liku (obavezno)
+## 8. Proces rada na liku (obavezno)
 
 1. **Silueta (blockout):** proporcije, glava, kocka, loptice, odabrana kosa/brada/brkovi/naočale. Bez finalnih materijala, UV-a, riga i exporta.
 2. **Odobrenje siluete:** korisniku se pokažu **front, 3/4, side, back i čista silueta** (jedan Workbench sheet je dovoljan — bez look-deva i bez suvišnih rendera). Čeka se izričita potvrda („odobravam”, „to mi daj”, „može proći” i sl.). Šutnja ili „nastavi” nije odobrenje.
 3. **Final:** flat materijali, UV, čišćenje topologije, triangulacija, rig, test poza, export i validacija.
 4. Svaka promjena siluete ili glave (npr. uklanjanje brkova, dodavanje kose, veće loptice) vraća lik na korak 2 — pokaži nove poglede i traži potvrdu.
-5. **Varijante:** mijenja se samo glava; tijelo i loptice se kopiraju bez izmjena. Nazivi datoteka varijante imaju sufiks (npr. `_gray`, `_fade`), a Base datoteke se ne prepisuju.
+5. **Varijante:** mijenja se samo glava; tijelo i loptice se kopiraju bez izmjena. Nazivi datoteka varijante imaju sufiks (npr. `_gray`, `_fade`, `_light`), a Base datoteke se ne prepisuju.
 6. Ako korisnik odobri novo pravilo, **prvo ažuriraj ovaj README**, pa tek onda lik.
 
-### Skripte (u grani `santa-coder-fade` grade Fade varijantu)
+### Skripte (u grani `santa-coder-light` grade Light varijantu)
 ```text
-scripts/build_silhouette.py       # sastavi dijelove siluete (Fade glava + zajedničko tijelo)
+scripts/build_silhouette.py       # sastavi dijelove siluete (Light glava + zajedničko tijelo)
 scripts/finalize_character.py     # finalni materijali, join, UV, rig, rigidne težine
 scripts/render_final_workbench.py # turnaround + siluete + test poze (Workbench)
-scripts/compose_final_sheets.py   # fade_turnaround.png + fade_rig_poses.png
+scripts/compose_final_sheets.py   # light_turnaround.png + light_rig_poses.png
 scripts/export_character.py       # GLB + FBX (samo mesh + rig)
 scripts/validate_exports_live.py  # round-trip validacija exporta
 ```
 
 ---
 
-## 8. Reference
+## 9. Reference
 
 - **Style slika:** korisnikova low-poly canyon scena (topli kamen, facetirani oblici, mekano sunčevo svjetlo, prigušene pastelne boje). Paleta i pravila gore definirana su prema njoj.
 - **Kontrolni lik:** Santa Coder. Svaki novi lik mora uz njega izgledati kao da pripada istoj obitelji.
-- **Odobrene varijante:** Base Santa Coder; Santa Coder Gray (sijeda kosa, crni brkovi, bez naočala, bez brade); Santa Coder Fade (muška frizura: tamni top + fade strane, bez brade, brkova i naočala).
+- **Odobrene varijante:** Base Santa Coder; Santa Coder Gray (sijeda kosa, crni brkovi, bez naočala, bez brade); Santa Coder Fade (muška frizura: tamni top + fade strane, bez brade, brkova i naočala); Santa Coder Light (ista frizura sa svijetlijom kosom, bez brade, brkova i naočala).
