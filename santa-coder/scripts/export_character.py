@@ -1,13 +1,13 @@
-"""Export the GRAY variant (mesh + armature only) to GLB and FBX.
+"""Export the FADE variant (mesh + armature only) to GLB and FBX.
 
-Run inside Blender on santa_coder_gray_final.blend (after finalize_character.py).
+Run inside Blender on santa_coder_fade_final.blend (after finalize_character.py).
 """
 import bpy
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GLB = os.path.join(ROOT, "santa_coder_gray.glb")
-FBX = os.path.join(ROOT, "santa_coder_gray.fbx")
+GLB = os.path.join(ROOT, "santa_coder_fade.glb")
+FBX = os.path.join(ROOT, "santa_coder_fade.fbx")
 
 mesh_ob = bpy.data.objects["SantaCoder"]
 rig = bpy.data.objects["SantaCoder_Rig"]

@@ -15,17 +15,17 @@ FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 TURN_TILES = [
-    ("gray_front.png", "FRONT"),
-    ("gray_threequarter.png", "THREE-QUARTER"),
-    ("gray_side.png", "SIDE"),
-    ("gray_back.png", "BACK"),
-    ("gray_silhouette_front.png", "PURE SILHOUETTE  /  FRONT"),
-    ("gray_silhouette_threequarter.png", "PURE SILHOUETTE  /  THREE-QUARTER"),
+    ("fade_front.png", "FRONT"),
+    ("fade_threequarter.png", "THREE-QUARTER"),
+    ("fade_side.png", "SIDE"),
+    ("fade_back.png", "BACK"),
+    ("fade_silhouette_front.png", "PURE SILHOUETTE  /  FRONT"),
+    ("fade_silhouette_threequarter.png", "PURE SILHOUETTE  /  THREE-QUARTER"),
 ]
 POSE_TILES = [
-    ("gray_pose_A.png", "A  ·  HANDS OUT + HEAD TURN"),
-    ("gray_pose_B.png", "B  ·  FEET APART / KICK + HAND OFFSET"),
-    ("gray_pose_C.png", "C  ·  BODY LEAN + HAND WAVE"),
+    ("fade_pose_A.png", "A  ·  HANDS OUT + HEAD TURN"),
+    ("fade_pose_B.png", "B  ·  FEET APART / KICK + HAND OFFSET"),
+    ("fade_pose_C.png", "C  ·  BODY LEAN + HAND WAVE"),
 ]
 
 
@@ -59,16 +59,16 @@ def make_sheet(out_name, title, suffix, subtitle, tiles, tile_w, tile_h, cols, r
 
 
 make_sheet(
-    "gray_turnaround.png",
-    "SANTA CODER  /  GRAY",
+    "fade_turnaround.png",
+    "SANTA CODER  /  FADE",
     "final asset  ·  head-only variant",
-    "400 triangles  ·  240 vertices  ·  8 flat materials  ·  7-bone rigid float rig  ·  gray hair + black moustache  ·  no glasses  ·  no beard  ·  body identical to Santa Coder",
+    "436 triangles  ·  257 vertices  ·  8 flat materials  ·  7-bone rigid float rig  ·  men's fade haircut (dark top + faded sides/back)  ·  no beard  ·  no moustache  ·  no glasses  ·  body identical to Santa Coder",
     TURN_TILES, 600, 800, 3, 2,
 )
 
 make_sheet(
-    "gray_rig_poses.png",
-    "SANTA CODER  /  GRAY",
+    "fade_rig_poses.png",
+    "SANTA CODER  /  FADE",
     "rig test  ·  rigid 1.0 weights  ·  1 bone per island",
     "Body moves the whole puppet; Head, Hand.L, Hand.R, Foot.L and Foot.R follow Body. No vertex is shared between islands, so there is no stretching, collapsing or pinching.",
     POSE_TILES, 600, 750, 3, 1, label_size=17,

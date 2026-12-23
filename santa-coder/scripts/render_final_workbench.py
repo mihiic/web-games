@@ -1,4 +1,4 @@
-"""Fast Workbench previews + rig pose tests for the GRAY variant final asset.
+"""Fast Workbench previews + rig pose tests for the FADE variant final asset.
 
 No look-dev: plain, accurate Workbench renders used for the README turnaround
 and the rigid-skin proof sheet. Does NOT modify the saved final .blend.
@@ -122,14 +122,14 @@ def setup_silhouette():
     sh.show_object_outline = False
 
 
-CENTER = Vector((0.0, -0.06, 0.88))
+CENTER = Vector((0.0, -0.055, 0.91))
 VIEWS = {
-    "front": dict(loc=(0.0, -9.0, 0.88), target=CENTER, ortho=2.02),
-    "threequarter": dict(loc=(4.95, -7.55, 2.48), target=CENTER, ortho=2.06),
-    "side": dict(loc=(9.0, -0.06, 0.88), target=CENTER, ortho=2.02),
-    "back": dict(loc=(0.0, 9.0, 0.88), target=CENTER, ortho=2.02),
-    "silhouette_front": dict(loc=(0.0, -9.0, 0.88), target=CENTER, ortho=2.02),
-    "silhouette_threequarter": dict(loc=(4.95, -7.55, 2.48), target=CENTER, ortho=2.06),
+    "front": dict(loc=(0.0, -9.0, 0.91), target=CENTER, ortho=2.12),
+    "threequarter": dict(loc=(5.10, -7.80, 2.60), target=CENTER, ortho=2.16),
+    "side": dict(loc=(9.0, -0.055, 0.91), target=CENTER, ortho=2.12),
+    "back": dict(loc=(0.0, 9.0, 0.91), target=CENTER, ortho=2.12),
+    "silhouette_front": dict(loc=(0.0, -9.0, 0.91), target=CENTER, ortho=2.12),
+    "silhouette_threequarter": dict(loc=(5.10, -7.80, 2.60), target=CENTER, ortho=2.16),
 }
 
 reset_pose()
@@ -138,14 +138,14 @@ reset_pose()
 setup_clay()
 for name in ("front", "threequarter", "side", "back"):
     set_camera(**VIEWS[name])
-    scene.render.filepath = os.path.join(OUT, f"gray_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"fade_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 
 setup_silhouette()
 for name in ("silhouette_front", "silhouette_threequarter"):
     set_camera(**VIEWS[name])
-    scene.render.filepath = os.path.join(OUT, f"gray_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"fade_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 
@@ -176,11 +176,11 @@ POSES = {
 setup_clay()
 scene.render.resolution_x = 720
 scene.render.resolution_y = 900
-POSE_CENTER = Vector((0.0, -0.06, 0.95))
-set_camera((4.95, -7.55, 2.55), POSE_CENTER, 2.24)
+POSE_CENTER = Vector((0.0, -0.055, 0.98))
+set_camera((5.10, -7.80, 2.64), POSE_CENTER, 2.32)
 for name, pose in POSES.items():
     apply_pose(pose)
-    scene.render.filepath = os.path.join(OUT, f"gray_{name}.png")
+    scene.render.filepath = os.path.join(OUT, f"fade_{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", scene.render.filepath)
 

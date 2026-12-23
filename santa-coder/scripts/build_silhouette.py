@@ -16,7 +16,7 @@ from mathutils import Vector, Matrix, Euler
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COL_NAME = "SantaCoder_SILHOUETTE"
 # gray head-variant copy; the main-branch Santa Coder files are left untouched
-BLEND_PATH = os.path.join(ROOT, "santa_coder_gray_silhouette.blend")
+BLEND_PATH = os.path.join(ROOT, "santa_coder_fade_silhouette.blend")
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -49,8 +49,8 @@ TINTS = {
     "skin": ("#D7A07B", 0.80, 0.0),
     "nose": ("#C7735C", 0.80, 0.0),
     "gold": ("#D6A13D", 0.42, 0.55),
-    "beard": ("#6E452A", 0.82, 0.0),
-    "hair": ("#9B9792", 0.86, 0.0),   # GRAY hair
+    "hair_dark": ("#3D2B22", 0.82, 0.0),   # long top hair + eyebrows
+    "hair_fade": ("#8E7767", 0.90, 0.0),   # short faded sides / back
 }
 
 MATS = {}
@@ -368,40 +368,41 @@ def build():
     objs.append(box("Belt_BuckleInset", "coal", (0.0, -0.157, 0.520), (0.044, 0.010, 0.034)))
     objs.append(box("Coat_Collar", "white", (0.0, 0.000, 0.690), (0.290, 0.215, 0.075)))
 
-    # ---------------- GIANT HEAD — GRAY VARIANT (#1 proportions) ----------------
+    # ---------------- GIANT HEAD — FADE VARIANT (#1 proportions) ----------------
     # RULE: only the head changes; body, hands, feet and proportions stay identical.
+    # Reference: normal men's haircut — long dark textured top, tight faded
+    # sides/back (skin fade), clean-shaven face, no glasses, no moustache.
     # face parts are modelled in the old reference coordinates and scaled up together
     M_head = (Matrix.Translation((0.0, 0.0, 1.150)) @ Matrix.Scale(1.58, 4)
               @ Matrix.Translation((0.0, 0.0, -1.620)))
     objs.append(ico("Head", "skin", (0.0, 0.0, 1.620), (0.290, 0.270, 0.280), subdiv=2, xform=M_head))
     objs.append(ico("Nose", "nose", (0.0, -0.300, 1.603), (0.068, 0.082, 0.062), subdiv=1, xform=M_head))
 
-    # NO beard in this variant ("makni bradu smedu"): the lower face stays bare skin
-    # and the white collar sits directly under the big chin.
-    # (No beard => no side tufts / "horns" either; those stay forbidden.)
+    # NO beard, NO moustache, NO glasses: clean-shaven bare lower face.
 
-    # GRAY hair: faceted cap + one swept-up quiff (visible in the silhouette)
-    objs.append(hair_cap("Hair_Gray", "hair", (0.0, 0.0, 1.150), (0.505, 0.482, 0.495)))
-    objs.append(prism("Hair_Quiff", "hair", (0.0, -0.21, 1.565), (0.110, -0.08, 1.710),
-                      0.125, 0.052, sides=4, phase=math.pi / 4, aspect=1.10, up_ref=(0, 0, 1)))
-
-    # BLACK moustache: two tapered wedges under the nose, flicking outward and up
-    objs.append(prism("Moustache_L", "coal", (0.020, -0.338, 1.572), (0.250, -0.272, 1.600),
-                      0.050, 0.014, sides=4, phase=math.pi / 4, aspect=1.15, xform=M_head))
-    objs.append(prism("Moustache_R", "coal", (-0.020, -0.338, 1.572), (-0.250, -0.272, 1.600),
-                      0.050, 0.014, sides=4, phase=math.pi / 4, aspect=1.15, xform=M_head))
+    # 1) FADE: short stubble shell that hugs the head on the sides and back;
+    #    at the front it ends high, hidden underneath the long top hair.
+    objs.append(hair_cap("Hair_Fade", "hair_fade", (0.0, 0.0, 1.150), (0.508, 0.478, 0.490),
+                         front_deg=24.0, side_deg=82.0, back_deg=108.0, levels=(0.55, 1.0)))
+    # 2) TOP: longer dark hair, high skin-fade hairline on the sides and back,
+    #    slightly thicker shell so it reads as volume on top.
+    objs.append(hair_cap("Hair_Top", "hair_dark", (0.0, 0.0, 1.150), (0.526, 0.498, 0.530),
+                         front_deg=43.0, side_deg=50.0, back_deg=70.0, levels=(0.42, 0.74, 1.0)))
+    # 3) textured top: brushed-up front quiff + one shorter tuft behind it
+    objs.append(prism("Hair_Quiff", "hair_dark", (0.0, -0.28, 1.570), (0.035, -0.110, 1.740),
+                      0.155, 0.060, sides=4, phase=math.pi / 4, aspect=1.05, up_ref=(0, 0, 1)))
+    objs.append(prism("Hair_TopTuft", "hair_dark", (0.0, 0.03, 1.65), (-0.04, 0.14, 1.720),
+                      0.085, 0.034, sides=4, phase=math.pi / 4, aspect=1.10, up_ref=(0, 0, 1)))
 
     # eyes: faceted black diamonds (no glasses in this variant)
     objs.append(octa("Eye_L", "coal", (0.118, -0.258, 1.675), (0.038, 0.026, 0.042), xform=M_head))
     objs.append(octa("Eye_R", "coal", (-0.118, -0.258, 1.675), (0.038, 0.026, 0.042), xform=M_head))
 
-    # bushy brown eyebrows (asymmetric for a curious expression)
-    objs.append(box("Brow_L", "beard", (0.128, -0.218, 1.772), (0.150, 0.058, 0.050),
+    # dark eyebrows (asymmetric for a curious expression); no moustache
+    objs.append(box("Brow_L", "hair_dark", (0.128, -0.218, 1.772), (0.150, 0.058, 0.050),
                     euler=(0.0, math.radians(-7.0), 0.0), xform=M_head))
-    objs.append(box("Brow_R", "beard", (-0.128, -0.218, 1.772), (0.150, 0.058, 0.050),
+    objs.append(box("Brow_R", "hair_dark", (-0.128, -0.218, 1.772), (0.150, 0.058, 0.050),
                     euler=(0.0, math.radians(4.0), 0.0), xform=M_head))
-
-    # NO GLASSES in this head variant (rect_ring / temples removed)
 
     # ---------------- FLOATING HANDS: TWO SMALL WHITE BALLS ----------------
     objs.append(ico("Hand_L_Ball", "white", (0.292, -0.015, 0.490), (0.068, 0.068, 0.068), subdiv=1))
@@ -443,7 +444,7 @@ TOTAL_TRIS = report(OBJECTS)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 1.0
-scene["character_stage"] = "GRAY VARIANT silhouette blockout - head-only variant approved by user: gray hair, black moustache, no glasses, no beard"
+scene["character_stage"] = "FADE VARIANT silhouette blockout - head-only variant: men's fade haircut, no beard, no moustache, no glasses - awaiting user approval"
 scene["character_name"] = "Santa Coder"
 scene["character_tri_count"] = TOTAL_TRIS
 

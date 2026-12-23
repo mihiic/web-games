@@ -1,17 +1,18 @@
-"""Finalize Santa Coder GRAY variant: approved head-only variant -> game-ready mesh.
+"""Finalize Santa Coder FADE variant: approved head-only variant -> game-ready mesh.
 
-Run INSIDE Blender after build_silhouette.py (gray worktree version: gray hair,
-black moustache, no glasses, no beard; body identical to the base character).
+Run INSIDE Blender after build_silhouette.py (fade worktree version: men's fade
+haircut with a long dark top, no beard, no moustache, no glasses; body identical
+to the base character).
 
 Steps (post-approval production phase):
-  1. replace blockout tints with the final material set (8 mats: M_HairGray
-     replaces M_EyeBlack; eyes and moustache share M_Charcoal)
+  1. replace blockout tints with the final material set (8 mats: M_HairDark +
+     M_HairFade replace M_EyeBlack + M_HairGray; eyes share M_Charcoal)
   2. assign rigid vertex groups, join into one game-ready mesh
   3. normals / cleanup / triangulation
   4. UV unwrap (Smart UV Project; flat colours need no texture atlas)
   5. build the Rayman-style float rig and rigid-skin the mesh
   6. verify weights + run a rigid deformation check
-  7. save santa_coder_gray_final.blend
+  7. save santa_coder_fade_final.blend
 """
 import bpy
 import bmesh
@@ -21,7 +22,7 @@ from collections import defaultdict
 from mathutils import Vector, Matrix
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FINAL_BLEND = os.path.join(ROOT, "santa_coder_gray_final.blend")
+FINAL_BLEND = os.path.join(ROOT, "santa_coder_fade_final.blend")
 SIL_COL = "SantaCoder_SILHOUETTE"
 
 # ---------------------------------------------------------------------------
@@ -29,14 +30,14 @@ SIL_COL = "SantaCoder_SILHOUETTE"
 # ---------------------------------------------------------------------------
 FINAL_MATS = {
     # key: (final name, hex, roughness, metallic)
-    "red":   ("M_CoatRed",    "#A9272C", 0.82, 0.00),
-    "white": ("M_FurCream",   "#EDE4D5", 0.92, 0.00),
-    "beard": ("M_BeardBrown", "#6D4325", 0.86, 0.00),  # eyebrows only in this variant
-    "skin":  ("M_SkinWarm",   "#D49B75", 0.76, 0.00),
-    "nose":  ("M_NoseRose",   "#C36C56", 0.76, 0.00),
-    "coal":  ("M_Charcoal",   "#241F1C", 0.62, 0.00),  # belt, feet, eyes, moustache
-    "gold":  ("M_Brass",      "#D2A045", 0.36, 0.55),
-    "hair":  ("M_HairGray",   "#9A9691", 0.86, 0.00),  # replaces M_EyeBlack in this variant
+    "red":       ("M_CoatRed",  "#A9272C", 0.82, 0.00),
+    "white":     ("M_FurCream", "#EDE4D5", 0.92, 0.00),
+    "skin":      ("M_SkinWarm", "#D49B75", 0.76, 0.00),
+    "nose":      ("M_NoseRose", "#C36C56", 0.76, 0.00),
+    "coal":      ("M_Charcoal", "#241F1C", 0.62, 0.00),  # belt, feet, eyes
+    "gold":      ("M_Brass",    "#D2A045", 0.36, 0.55),
+    "hair_dark": ("M_HairDark", "#3D2B22", 0.82, 0.00),  # top hair + eyebrows
+    "hair_fade": ("M_HairFade", "#8E7767", 0.90, 0.00),  # short faded sides / back
 }
 
 BODY_PARTS = {"Torso_Cube", "Coat_HemTrim", "Belt", "Belt_Buckle", "Belt_BuckleInset", "Coat_Collar"}
@@ -80,8 +81,8 @@ def make_final_mat(name, hex_col, roughness, metallic):
     m.diffuse_color = col
     m.roughness = roughness
     m.metallic = metallic
-    # hair cap is an open shell hugging the head -> keep it double-sided
-    m.use_backface_culling = name != "M_HairGray"
+    # all fade-variant hair shells are closed (hidden inner closure)
+    m.use_backface_culling = True
     return m
 
 
@@ -97,15 +98,16 @@ def main():
     # only keep the approved parts from this collection
     parts = [ob for ob in col.objects if ob.type == "MESH"]
     if any(ob.name.startswith("Glasses") for ob in parts):
-        raise RuntimeError("Glasses must NOT be present in the gray variant")
+        raise RuntimeError("Glasses must NOT be present in the fade variant")
     if any(ob.name == "Beard" for ob in parts):
-        raise RuntimeError("Brown beard must NOT be present in the approved gray variant")
+        raise RuntimeError("Beard must NOT be present in the fade variant")
     if any(ob.name.startswith("Beard_Tuft") for ob in parts):
         raise RuntimeError("Beard side tufts (rogovi) must NOT be present")
-    if not any(ob.name.startswith("Moustache") for ob in parts):
-        raise RuntimeError("Black moustache parts missing from the gray variant")
-    if not any(ob.name.startswith("Hair_") for ob in parts):
-        raise RuntimeError("Gray hair parts missing from the gray variant")
+    if any(ob.name.startswith("Moustache") for ob in parts):
+        raise RuntimeError("Moustache must NOT be present in the fade variant")
+    for must in ("Hair_Fade", "Hair_Top", "Hair_Quiff", "Hair_TopTuft"):
+        if bpy.data.objects.get(must) is None:
+            raise RuntimeError(f"Missing fade hair part: {must}")
     if not parts:
         raise RuntimeError("No parts found")
 
@@ -283,8 +285,8 @@ def main():
         if m.users == 0 or m.name.startswith("BLK_"):
             bpy.data.materials.remove(m)
 
-    scene["character_name"] = "Santa Coder Gray"
-    scene["character_stage"] = "FINAL GRAY VARIANT - head-only change: gray hair, black moustache, no glasses, no beard; rigid float rig"
+    scene["character_name"] = "Santa Coder Fade"
+    scene["character_stage"] = "FINAL FADE VARIANT - head-only change: men's fade haircut (long dark top, faded sides/back), no beard, no moustache, no glasses; rigid float rig"
     scene["character_tri_count"] = tri_count(me)
     scene["character_vert_count"] = len(me.vertices)
     scene["character_material_count"] = len(used_mats)
