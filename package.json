@@ -1,0 +1,19 @@
+{
+  "name": "kocka-u-tami",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Mali top-down 3D platformer prototip: jedna soba, kocke i kretanje.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

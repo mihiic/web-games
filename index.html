@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b1b3a" />
+    <meta
+      name="description"
+      content="Ma nećemo deployat za Božić — božićna low-poly radionica na Sjevernom polu."
+    />
+    <title>Ma nećemo deployat za Božić — Radionica</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="3D prikaz božićne radionice na Sjevernom polu s kockastim pustolovom"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="hud-top">
+        <div class="hud-stats" aria-label="Rezultat i preostalo vrijeme">
+          <div class="stat">
+            <span class="stat-label">Pending production</span>
+            <span class="stat-value" id="hud-score">0</span>
+          </div>
+          <div class="stat stat-time">
+            <span class="stat-label">Time</span>
+            <span class="stat-value" id="hud-time">0:30</span>
+          </div>
+        </div>
+        <div class="room-tag" aria-label="Lokacija: Radionica na Sjevernom polu">
+          <span class="room-diamond" aria-hidden="true"></span>
+          <span>Radionica</span>
+          <span class="room-num">01</span>
+        </div>
+      </header>
+
+      <div class="mystery-bar" id="mystery-bar" aria-hidden="true">
+        <span class="mystery-mark">???</span>
+        <span class="mystery-track"><i id="mystery-fill"></i></span>
+      </div>
+
+      <div class="teams-feed" id="teams-feed" aria-live="polite"></div>
+
+      <button class="party-test-btn" id="party-test-btn" type="button" title="Testiraj party mode">🎉 Party mode</button>
+
+      <div class="boss-email" id="boss-email" role="alert" hidden>
+        <div class="boss-email-top">
+          <span class="boss-email-icon" aria-hidden="true">✉</span>
+          <span class="boss-email-kicker">New email</span>
+          <span class="boss-email-time">upravo sad</span>
+        </div>
+        <div class="boss-email-from">Od: <strong id="boss-email-from"></strong></div>
+        <div class="boss-email-subject" id="boss-email-subject"></div>
+        <div class="boss-email-body">Lijep pozdrav,<br /><span id="boss-email-sign"></span></div>
+      </div>
+
+      <div class="review-overlay" id="review-overlay" hidden>
+        <div class="review-card">
+          <div class="review-kicker">Annual performance review</div>
+          <h2>Godišnji review</h2>
+          <p class="review-sub" id="review-sub">Radionica · Saonice u produkciji</p>
+          <div class="review-grade" id="review-grade">Meets expectations</div>
+          <div class="review-stats">
+            <div><span>Pending production</span><strong id="review-score">0</strong></div>
+            <div><span>Isporučeno taskova</span><strong id="review-delivered">0</strong></div>
+            <div><span>Najveći combo</span><strong id="review-combo">0</strong></div>
+            <div><span>Propušteni taskovi</span><strong id="review-expired">0</strong></div>
+          </div>
+          <p class="review-comment" id="review-comment"></p>
+          <div class="review-chart-wrap">
+            <div class="review-chart-title">Povijest godina</div>
+            <div class="review-chart" id="review-chart"></div>
+          </div>
+          <button class="start-btn review-again" id="review-again" type="button">Još jedna godina</button>
+        </div>
+      </div>
+
+      <div class="party-overlay" id="party-overlay" aria-hidden="true" hidden>
+        <span class="party-title">PARTY MODE</span>
+      </div>
+
+      <div class="combo-toast" id="combo-toast" role="status" aria-live="polite" hidden>
+        <div class="combo-plate">
+          <span class="combo-kicker">Combo <span class="combo-count" id="combo-count">×1</span></span>
+          <span class="combo-label" id="combo-label">developed</span>
+          <span class="combo-timer" aria-hidden="true"><i id="combo-timer-fill"></i></span>
+        </div>
+      </div>
+
+      <div class="hud-hints" aria-label="Kontrole">
+        <div class="hint">
+          <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+          <span class="hint-label">Kretanje</span>
+        </div>
+        <div class="hint">
+          <kbd class="wide">Space</kbd>
+          <span class="hint-label">Skok</span>
+        </div>
+        <div class="hint hint-optional">
+          <kbd>R</kbd>
+          <span class="hint-label">Reset</span>
+        </div>
+        <div class="hint hint-optional">
+          <kbd>M</kbd>
+          <span class="hint-label">Zvuk</span>
+        </div>
+      </div>
+
+      <div class="touch-controls" id="touch-controls" aria-label="Dodirne kontrole">
+        <div class="joystick" id="joystick" aria-label="Virtualna palica za kretanje">
+          <span class="joy-mark joy-mark-up" aria-hidden="true"></span>
+          <span class="joy-mark joy-mark-right" aria-hidden="true"></span>
+          <span class="joy-mark joy-mark-down" aria-hidden="true"></span>
+          <span class="joy-mark joy-mark-left" aria-hidden="true"></span>
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+        <button class="jump-button" id="jump-button" type="button" aria-label="Skok">
+          <span class="jump-arrow" aria-hidden="true">↑</span>
+          <span class="jump-label">Skok</span>
+        </button>
+      </div>
+
+      <div class="veil" id="veil">
+        <div class="veil-inner">
+          <img class="veil-logo" src="./nirvana-logo.png" alt="Nirvana" />
+          <p class="eyebrow">Sjeverni pol</p>
+          <h2>Ma nećemo deployat za Božić</h2>
+          <p class="veil-sub">Radionica · Prototip</p>
+
+          <div class="menu-email">
+            <div class="boss-email-top">
+              <span class="boss-email-icon" aria-hidden="true">✉</span>
+              <span class="boss-email-kicker">New email</span>
+              <span class="boss-email-time">upravo sad</span>
+            </div>
+            <div class="boss-email-from">Od: <strong>Ljiljana</strong></div>
+            <div class="boss-email-subject">Upute za igranje</div>
+            <div class="menu-email-body">
+              <p>Došao je Božić, a deploy se još nije dogodio. Pokupi taskove s poda i ubaci ih u saonice prije nego što isteknu.</p>
+              <ul>
+                <li><strong>Kretanje:</strong> W A S D ili strelice</li>
+                <li><strong>Skok:</strong> Space</li>
+                <li><strong>Pokupi:</strong> priđi poklonu (nosiš najviše 3)</li>
+                <li><strong>Baci:</strong> drži lijevu tipku miša za snagu, pusti da svi nošeni pokloni odlete u smjeru miša</li>
+                <li><strong>Isporuka:</strong> poklon koji sleti u saonice daje bodove i diže combo; svaki nošen poklon vrijedi 2×, odnosno 3× ako baciš više odjednom</li>
+                <li><strong>Pazi:</strong> poklon koji istekne (15 s) nestaje, nosi −1 bod i gasi combo</li>
+                <li><strong>Zvuk:</strong> M uključuje/isključuje zvuk, R resetira lika</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="character-picker" role="radiogroup" aria-label="Izbor igrača">
+            <button class="character-card is-selected" type="button" role="radio" aria-checked="true" data-model="./characters/base.glb">
+              <img src="./characters/base_front.png" alt="Santa Coder Base" />
+              <span class="character-name">Mihael</span>
+            </button>
+            <button class="character-card" type="button" role="radio" aria-checked="false" data-model="./characters/gray.glb">
+              <img src="./characters/gray_front.png" alt="Santa Coder Gray" />
+              <span class="character-name">Filip</span>
+            </button>
+            <button class="character-card" type="button" role="radio" aria-checked="false" data-model="./characters/fade.glb">
+              <img src="./characters/fade_front.png" alt="Santa Coder Fade" />
+              <span class="character-name">Lukas</span>
+            </button>
+            <button class="character-card" type="button" role="radio" aria-checked="false" data-model="./characters/light.glb">
+              <img src="./characters/light_front.png" alt="Santa Coder Light" />
+              <span class="character-name">Kresimir</span>
+            </button>
+          </div>
+          <button class="start-btn" id="start-game" type="button">Igraj</button>
+        </div>
+      </div>
+
+      <div class="error-panel" id="webgl-error" role="alert" hidden>
+        <p class="eyebrow">Grafička pogreška</p>
+        <h2>Radionica se ne može pokrenuti</h2>
+        <p>
+          Tvoj preglednik ili uređaj ne podržava WebGL 2. Pokušaj u drugom pregledniku ili uključi hardversko
+          ubrzanje.
+        </p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
