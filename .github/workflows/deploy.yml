@@ -23,9 +23,21 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            super-eva/package-lock.json
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Build Super Eva
+        working-directory: super-eva
+        run: |
+          npm ci
+          npm run build
+      - name: Merge Super Eva into the Pages site
+        run: |
+          mkdir -p dist/super-eva
+          cp -R super-eva/dist/. dist/super-eva/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
