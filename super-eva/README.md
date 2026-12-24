@@ -1,94 +1,160 @@
-# Super Eva u bozicnoj avanturi
+# Super Eva – Božićna pustolovina
 
-A small portrait-oriented 2D pixel-art game built with [Phaser 3](https://phaser.io/) (3.90), TypeScript and Vite.
+Mobilna igra sakupljanja slatkiša napravljena s [PixiJS-om](https://pixijs.com/)
+i [Pixi3D-om](https://github.com/jnsmalm/pixi3d). Pomogni maloj Evi — plavokosoj
+curici plavih očiju s jednim bočnim repićem, u zelenoj majici i crvenoj kapci
+Djeda Božićnjaka s velikom pletenom košarom — uhvatiti slatkiše koji padaju kroz
+snježnu božićnu noć i izbjeći ugljen i snježne grude.
 
-Santa brought presents to the village of Ferezani, but the Grinch stole them and hid them around the village. Help **Super Eva** find all 6 presents before the 90-second timer runs out, using only clicks/taps.
+## Pokretanje
 
-## Run
+Projekt koristi [pnpm](https://pnpm.io/) (vidi `pnpm-lock.yaml`).
 
-```sh
-npm install
-npm run dev
+```bash
+pnpm install
+pnpm dev
 ```
 
-Open the printed URL. `npm run dev` binds to your local network, so you can open it on a phone too.
+`pnpm dev` osluškuje na svim mrežnim sučeljima pa na mobitelu na istoj Wi-Fi
+mreži možeš otvoriti ispisanu mrežnu adresu.
 
-```sh
-npm run build     # type-check and production build into dist/
-npm run preview   # serve the production build
+```bash
+pnpm build     # provjera tipova + produkcijska gradnja u dist/
+pnpm preview   # posluživanje produkcijske gradnje, također na lokalnoj mreži
 ```
 
-## How to play
+## Deploy u web-games (GitHub Pages)
 
-- **Title screen:** click/tap anywhere to start.
-- **Story:** click/tap anywhere to enter the village.
-- **Village:** click/tap anywhere on the snow and Eva walks there (clicking/tapping a new spot while she walks redirects her).
-- Click/tap a searchable object — pine tree, snowman, bush, snow pile, or sled — and Eva walks up beside it and searches it.
-- 10 hiding spots: 6 hold presents, 3 are empty, and one hides the Grinch (he runs away when found).
-- **Timer:** you have **90 seconds** per run. Searching empty spots and the Grinch costs precious time. If the timer reaches 0, the Grinch wins.
-- Find all 6 presents in time to win. Both the win and lose screens have **IGRAJ PONOVO** (new random hiding spots, timer reset) and **NASLOVNICA**.
-- No virtual joystick; every action is a click/tap.
-
-
-## Deploy na GitHub Pages
-
-Projekt je pripremljen za **GitHub Pages** s relativnim putanjama (`base: './'` u [vite.config.ts](vite.config.ts)), pa radi i na korijenu domena i u podmapi.
-
-### Varijanta A — zaseban repozitorij
-
-1. Napravi novi GitHub repozitorij i gurni ovaj projekt na `main` granicu.
-2. Na GitHubu: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) sam pokreće `npm ci` i `npm run build` te objavljuje `dist/`.
-4. Igra će biti na `https://<korisnik>.github.io/<repo>/`.
-
-### Varijanta B — u postojećem repozitoriju `web-games`
-
-Može, kao podprojekt (npr. `super-eva/`) unutar istog repozitorija. Tada root projekt (`web-games`) i ova igra žive na istoj Pages stranici:
+Igra je pripremljena i kao podprojekt `super-eva/` u repozitoriju `web-games`.
+Build koristi relativne putanje (`base: "./"` u `vite.config.ts`), pa radi i na
+podputanji:
 
 - root igra: `https://<korisnik>.github.io/web-games/`
 - Super Eva: `https://<korisnik>.github.io/web-games/super-eva/`
 
-Postojeći `.github/workflows/deploy.yml` u `web-games` treba nakon root builda izgraditi i podprojekt i kopirati njegov `dist` u root `dist/super-eva`:
+Podprojekt ima svoj `package-lock.json` pa ga GitHub Actions gradi s `npm ci` i
+`npm run build`. Root workflow (`.github/workflows/deploy.yml`) nakon toga
+kopira `super-eva/dist` u `dist/super-eva`. Dovoljan je push na `main` ili ručno
+pokretanje workflowa **Deploy to GitHub Pages** u kartici Actions.
 
-```yaml
-      - name: Build Super Eva
-        working-directory: super-eva
-        run: |
-          npm ci
-          npm run build
+## Upravljanje
 
-      - name: Merge Super Eva into the Pages site
-        run: |
-          mkdir -p dist/super-eva
-          cp -R super-eva/dist/. dist/super-eva/
-```
+- **Mobitel s naginjanjem:** nagni mobitel lijevo ili desno da pomakneš Evu.
+  Prvo očitanje senzora uzima se kao neutralni položaj, zato mobitel drži
+  udobno kad runda krene.
+- **Mobitel bez naginjanja (ili ako korisnik odbije dopuštenje):** drži pritisnut
+  lijevu ili desnu polovicu ekrana. Dok držiš, prst možeš povući preko sredine
+  ekrana i time promijeniti smjer.
+- **Računalo:** tipke `←` / `→` (ili `A` / `D`). Radi i držanje lijeve ili
+  desne polovice pozornice mišem.
 
-Nakon `npm run build` root projekta. `super-eva/dist` sadrži i `.nojekyll` i sav svoj pixel art, pa se kopira cijeli sadržaj. Ne treba mijenjati postavke Pagesa u repozitoriju — i dalje se objavljuje `dist` preko GitHub Actions.
+Senzori pokreta rade samo u **sigurnom kontekstu**: HTTPS ili `localhost`. Kad se
+igra otvori preko običnog HTTP-a na lokalnoj mreži, naginjanje mobitela nije
+dostupno i igra automatski koristi držanje lijeve/desne strane. Natuknica ispod
+HUD-a uvijek pokazuje koji je način upravljanja aktivan.
 
-Ručna priprema je i u skripti [tools/integrate-web-games.sh](tools/integrate-web-games.sh): `tools/integrate-web-games.sh /putanja/do/web-games` kopira igru u `super-eva/` i zakrpa root workflow.
+## Igranje
 
-## Layout
+- Vrijednosti predmeta koji se skupljaju: božićna kuglica `10`, zamotani
+  slatkiš `15`, medenjak `20`, slatkiš u obliku drške kišobrana (candy cane)
+  `25`, zlatna zvijezda `50`. Ista candy cane ilustracija stoji kao ikona
+  bodova u HUD-u.
+- Uhvaćeni slatkiš nakratko odleti prema ikoni bodova u HUD-u, smanjuje se i
+  nestaje u njoj; bodovi i poruka s vrijednošću prikazuju se odmah.
+- Slatkiši i power-upovi za sobom ostavljaju nježan svjetlucavi trag u bojama
+  predmeta, pa se lakše uočavaju dok padaju. Neprijatelji umjesto traga imaju
+  pulsirajući crveni sjaj.
+- **Ugljen i snježne grude su neprijatelji i treba ih izbjeći.** Pulsirajući
+  crveni sjaj oko njih upozorava da su opasni. Pusti ih da padnu pokraj Eve;
+  ako ugljen ili gruda završe u njezinoj košari, gubi srce i pojavi se poruka
+  „Joj!”. Izbjegnuti neprijatelji ne donose bodove.
+- **Boss borba:** svakih 500 bodova na kratko dolazi Grinch i preuzima ekran.
+  Baca 5 ili 6 bombi s crvenim sjajem, redom, i cilja približno Evin položaj.
+  Dok je Grinch tu, obični slatkiši, neprijatelji i power-upovi ne padaju.
+  Bombe oduzimaju srce kao i ostali neprijatelji, a štit ih može blokirati.
+  Nakon zadnje bombe Grinch odlazi i normalna igra se nastavlja.
+- **Zlatno srce** vraća jedno izgubljeno srce (najviše do tri). Ako Eva već ima
+  sva tri srca, dobiva bonus `+25` bodova.
+- **Snježni štit** okruži Evu zaštitnim mjehurićem na 8 sekundi. Dok je štit
+  aktivan, ugljen i snježne grude odbijaju se bez gubitka srca (poruka
+  „Blokirano!”).
+- Eva ima tri srca. Svaki promašeni slatkiš i svaki sudar s neprijateljem bez
+  štita oduzimaju po jedno srce; kad srca padnu na nulu, runda završava i
+  pojavljuje se kartica s rezultatom.
+- **Niz:** svakih pet uhvaćenih slatkiša bez pogreške množitelj raste (`x2`,
+  `x3`, `x4`, `x5`) i vrijedi do prve pogreške. Trenutni množitelj prikazan je
+  u HUD-u između bodova i srca.
+- **Blagi početak za djecu:** prvi slatkiš pada nakon nekoliko sekundi, ugljen
+  se pojavljuje tek nakon 10 sekundi, a brzina padanja i učestalost spawnanja
+  postupno rastu kroz 60 sekundi. Istovremeno su najviše dva neprijatelja i
+  jedan power-up u zraku.
+- Najbolji rezultat čuva se u `localStorage`.
 
-- 9:16 portrait play area, always centered in the viewport.
-- Fixed 360×640 Phaser canvas, scaled to fit; letterboxed on taller phones, landscape screens, and desktop.
-- Dark `#05060a` page around the play area.
+## Zvuk
 
-## Project structure
+Glazba i zvučni efekti generirani su pomoću ElevenLabsa (Music API i Sound
+Effects API) i uključeni su u build pod `src/assets/audio/`:
 
-- `src/main.ts` — loads the font and boots the Phaser game.
-- `src/fonts.ts` — loads the bundled **Press Start 2P** all-caps pixel font (SIL Open Font License, see `src/assets/fonts/OFL.txt`).
-- `src/scenes/BootScene.ts` — preloads assets and creates walk/run animations.
-- `src/scenes/TitleScene.ts` — night-sky title screen with the **SUPER EVA / BOZICNA AVANTURA** logo lockup, snowfall, divider, and 2D FEREZANI sign.
-- `src/scenes/StoryScene.ts` — illustrated story intro with Santa and the Grinch.
-- `src/scenes/VillageScene.ts` — the village map, single-character click/tap movement, searchable spots, 90-second countdown, snow effects, HUD, Grinch event, win/lose screens, and replay/home buttons.
-- `src/game/constants.ts` — canvas/world sizes, speed, searchable spot positions, gift total.
-- `src/game/SnowOverlay.ts` — reusable screen-space falling snow.
-- `src/game/ui.ts` — pixel-notched rectangle and prompt-pill helpers.
-- `src/style.css` — centered portrait frame and crisp pixel scaling.
-- `tools/generate_assets.py` — regenerates all sprites and backgrounds into `public/assets/` (requires Python + Pillow); see the file for the drawing code.
-- `public/assets/` — generated pixel art (Eva, Grinch, Santa, gifts, props, title backdrop, village map).
+- `music.mp3` — vedra božićna instrumentalna podloga („Sweet Candy Snowfall”),
+  petlja se kroz cijelu rundu;
+- `catch.mp3`, `star.mp3`, `hurt.mp3`, `gameover.mp3`, `powerup.mp3`,
+  `click.mp3` — efekti za hvatanje, zlatnu zvijezdu, sudar, kraj igre,
+  power-up i pritisak gumba.
 
-## Notes
+U gornjem desnom kutu (ispod HUD-a) nalaze se dva gumba:
 
-- Uses Phaser `3.90.0` (`phaser` package). The title/story/village share one font stack and one generated art style.
-- Sprites are drawn at base resolution and displayed at 2× (4× on the end screens) with nearest-neighbor scaling for crisp pixels.
+- **zvučnik** uključuje i isključuje sav zvuk;
+- **nota** isključuje samo glazbu, dok zvučni efekti ostaju čujni.
+
+Obje postavke pamte se u `localStorage`. Zvuk se pokreće tek nakon prvog
+pritiska na „Igraj” jer mobilni preglednici traže korisničku radnju za
+reprodukciju.
+
+## Raspored
+
+- **Mobitel u portretu (do 600 px širine):** pozornica ispunjava cijeli ekran.
+- **Sve ostalo (računalo, tablet, mobitel u pejzažu):** portretna pozornica
+  omjera 9:16 centrirana je na stranici.
+
+Elementi sučelja skaliraju se jedinicama kontejnerskog upita, a HUD poštuje
+gornju sigurnu zonu na mobitelima s usjekom.
+
+## Struktura
+
+- `index.html` — okvir stranice, početni ekran, kartica kraja igre, gumb za
+  zvuk i mjesto za canvas.
+- `src/main.ts` — učitava fontove i teksture, pokreće igru, povezuje početni
+  ekran, karticu kraja igre i gumb za zvuk.
+- `src/game.ts` — PixiJS aplikacija, prazan Pixi3D svijet/kamera, petlja igre,
+  stvaranje slatkiša/neprijatelja/power-upova, Grincheva boss borba, hvatanje i
+  izbjegavanje, srca, bodovi, niz s množiteljem, štit, težina i responzivni
+  raspored.
+- `src/controls.ts` — tipkovnica, držanje lijeve/desne strane, senzor
+  naginjanja s iOS dopuštenjem, kalibracija, mrtva zona i automatski fallback.
+- `src/audio.ts` — Web Audio upravitelj za glazbu i efekte, prigušivanje glazbe
+  tijekom kartice rezultata i pamćenje isključenog zvuka.
+- `src/hud.ts` — platna s bodovima, srcima, množiteljem niza i natuknicom.
+- `src/effects.ts` — snijeg, iskrice i leteće poruke s bodovima.
+- `src/assets.ts` — učitava SVG grafike kao Pixi teksture.
+- `src/title-screen.ts` — snijeg na početnom ekranu i prijelaz nakon pritiska
+  na „Igraj”.
+- `src/style.css` — portretna pozornica, mobilni prikaz preko cijelog ekrana,
+  početni ekran, gumb za zvuk i kartica kraja igre.
+- `src/assets/*.svg` — Eva, Grinch i bombe, slatkiši, neprijatelji, power-upovi,
+  srca i zajednička zimska pozadina.
+- `src/assets/audio/*.mp3` — ElevenLabs glazba i zvučni efekti.
+
+Fontovi (Luckiest Guy i Fredoka) uključeni su lokalno kroz `@fontsource`,
+uključujući proširene latinične znakove za hrvatska slova.
+
+Dodavanjem `?debug=1` na adresu izlaže se `window.__superEvaGame.getSnapshot()`
+(rezultat, srca, niz, množitelj, štit, položaj Eve i padajući predmeti) te
+`window.__superEvaAudio`, što pomaže pri ručnom podešavanju igre.
+
+## Tehnologije
+
+- PixiJS 7 (Pixi3D 2.5 podržava PixiJS 5–7; PixiJS 8 nije kompatibilan)
+- Pixi3D 2.5 kroz `pixi3d/pixi7` kao temelj 3D scene i kamere
+- PixiJS 2D spriteovi za igranje, HUD i efekte
+- Web Audio API za zvuk
+- TypeScript, Vite

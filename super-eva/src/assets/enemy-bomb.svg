@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <radialGradient id="bombAura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff574d" stop-opacity="0.42"/>
+      <stop offset="0.6" stop-color="#ff574d" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ff574d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bombBody" cx="0.36" cy="0.3" r="0.86">
+      <stop offset="0" stop-color="#5e6782"/>
+      <stop offset="0.46" stop-color="#31364c"/>
+      <stop offset="1" stop-color="#0c0f19"/>
+    </radialGradient>
+    <radialGradient id="fuseSpark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="0.45" stop-color="#ffc24d"/>
+      <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bombClip">
+      <circle cx="60" cy="70" r="36"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="60" cy="60" r="58" fill="url(#bombAura)"/>
+
+  <!-- Fuse and burning spark -->
+  <circle cx="88" cy="25" r="17" fill="url(#fuseSpark)" opacity="0.85"/>
+  <path d="M64 37 C70 30 76 28 82 22" fill="none" stroke="#b88b4d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M82 22 C85 18 88 18 91 20" fill="none" stroke="#6f4b27" stroke-width="4" stroke-linecap="round"/>
+  <path d="M88 13 C89 21 91 23 99 24 C91 25 89 27 88 35 C87 27 85 25 77 24 C85 23 87 21 88 13 Z" fill="#fff7c4"/>
+  <path d="M88 18 C89 22 90 23 94 24 C90 25 89 26 88 30 C87 26 86 25 82 24 C86 23 87 22 88 18 Z" fill="#ffa32e"/>
+
+  <!-- Fuse cap -->
+  <rect x="52" y="30" width="16" height="16" rx="5" fill="#68718c" stroke="#0b0e18" stroke-width="4"/>
+
+  <!-- Round bomb -->
+  <circle cx="60" cy="70" r="36" fill="url(#bombBody)" stroke="#090c14" stroke-width="4.5"/>
+  <g clip-path="url(#bombClip)">
+    <rect x="22" y="62" width="76" height="9" fill="#dc3d36" opacity="0.88"/>
+    <rect x="22" y="82" width="76" height="5" fill="#dc3d36" opacity="0.5"/>
+    <ellipse cx="47" cy="55" rx="11" ry="6" transform="rotate(-28 47 55)" fill="#ffffff" opacity="0.36"/>
+    <path d="M30 96 C42 107 74 109 91 94 L90 112 L30 112 Z" fill="#070a12" opacity="0.4"/>
+  </g>
+
+  <!-- Angry little face so children instantly read it as dangerous -->
+  <path d="M39 65 L54 71 L52 79 L38 75 Z" fill="#fff3d0"/>
+  <path d="M81 65 L66 71 L68 79 L82 75 Z" fill="#fff3d0"/>
+  <circle cx="47" cy="73" r="3.8" fill="#ff3b30"/>
+  <circle cx="73" cy="73" r="3.8" fill="#ff3b30"/>
+  <circle cx="45.8" cy="71.8" r="1.3" fill="#ffffff" opacity="0.9"/>
+  <circle cx="71.8" cy="71.8" r="1.3" fill="#ffffff" opacity="0.9"/>
+  <g fill="none" stroke="#ff5a4f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 57 L54 64" stroke-width="4.5"/>
+    <path d="M84 57 L66 64" stroke-width="4.5"/>
+    <path d="M48 91 L54 86 L60 91 L66 86 L72 91" stroke-width="3.5"/>
+  </g>
+</svg>

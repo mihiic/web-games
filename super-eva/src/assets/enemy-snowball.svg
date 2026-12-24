@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <radialGradient id="iceAura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9fe6ff" stop-opacity="0.42"/>
+      <stop offset="0.62" stop-color="#9fe6ff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#9fe6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iceSpike" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0fbff"/>
+      <stop offset="0.55" stop-color="#bfe7fb"/>
+      <stop offset="1" stop-color="#7fbde6"/>
+    </linearGradient>
+    <radialGradient id="iceBall" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e2f6ff"/>
+      <stop offset="1" stop-color="#9dd3f2"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="58" fill="url(#iceAura)"/>
+  <path d="M60 5 L76.45 20.27 L98.89 21.11 L99.72 43.54 L115 60 L99.72 76.46 L98.89 98.89 L76.45 99.73 L60 115 L43.55 99.73 L21.11 98.89 L20.28 76.46 L5 60 L20.28 43.54 L21.11 21.11 L43.55 20.27 Z" fill="url(#iceSpike)" stroke="#4f9ed3" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <circle cx="60" cy="60" r="39" fill="url(#iceBall)" stroke="#62aedd" stroke-width="3.5"/>
+  <path d="M33 47 C39 33 52 25 68 25 C55 29 43 36 37 50 Z" fill="#ffffff" opacity="0.85"/>
+  <circle cx="85" cy="78" r="8" fill="#6fb5e2" opacity="0.32"/>
+
+  <path d="M33 49 L56 57 L53 67 L36 61 Z" fill="#f8fdff"/>
+  <path d="M87 49 L64 57 L67 67 L84 61 Z" fill="#f8fdff"/>
+  <circle cx="46" cy="59" r="4.1" fill="#1d6cb4"/>
+  <circle cx="74" cy="59" r="4.1" fill="#1d6cb4"/>
+  <circle cx="44.6" cy="57.6" r="1.4" fill="#ffffff" opacity="0.9"/>
+  <circle cx="72.6" cy="57.6" r="1.4" fill="#ffffff" opacity="0.9"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 40 L54 48" stroke="#2376bb" stroke-width="4.5"/>
+    <path d="M91 40 L66 48" stroke="#2376bb" stroke-width="4.5"/>
+    <path d="M40 84 L49 78 L57 84 L65 78 L73 84 L80 80" stroke="#2c86c9" stroke-width="4"/>
+  </g>
+</svg>

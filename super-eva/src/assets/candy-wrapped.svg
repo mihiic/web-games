@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="360" height="240">
+  <defs>
+    <linearGradient id="wrap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe28a"/>
+      <stop offset="0.55" stop-color="#ffc24d"/>
+      <stop offset="1" stop-color="#e99a26"/>
+    </linearGradient>
+    <radialGradient id="candyBody" cx="0.36" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#ffa6c1"/>
+      <stop offset="0.45" stop-color="#ff5f92"/>
+      <stop offset="1" stop-color="#d7255e"/>
+    </radialGradient>
+    <clipPath id="candyClip">
+      <ellipse cx="90" cy="60" rx="40" ry="32"/>
+    </clipPath>
+  </defs>
+
+  <path d="M58 60 L14 24 C25 42 25 78 14 96 Z" fill="url(#wrap)"/>
+  <path d="M122 60 L166 24 C155 42 155 78 166 96 Z" fill="url(#wrap)"/>
+  <g fill="none" stroke="#c07a18" stroke-width="3" stroke-linecap="round" opacity="0.45">
+    <path d="M52 60 L29 41"/>
+    <path d="M52 60 L29 79"/>
+    <path d="M128 60 L151 41"/>
+    <path d="M128 60 L151 79"/>
+  </g>
+
+  <ellipse cx="90" cy="60" rx="40" ry="32" fill="url(#candyBody)"/>
+  <g clip-path="url(#candyClip)" fill="none" stroke="#ffe1ea" stroke-width="7" stroke-linecap="round" opacity="0.8">
+    <path d="M73 24 C87 43 87 77 73 96"/>
+    <path d="M107 24 C93 43 93 77 107 96"/>
+  </g>
+  <ellipse cx="75" cy="43" rx="14" ry="7" transform="rotate(-20 75 43)" fill="#ffffff" opacity="0.38"/>
+  <ellipse cx="90" cy="60" rx="40" ry="32" fill="none" stroke="#bd1f51" stroke-width="3" opacity="0.35"/>
+</svg>

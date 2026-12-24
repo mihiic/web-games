@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <radialGradient id="starGold" cx="0.36" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="0.4" stop-color="#ffe37a"/>
+      <stop offset="1" stop-color="#f3a21f"/>
+    </radialGradient>
+    <linearGradient id="starEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset="1" stop-color="#d98416"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="55" fill="#ffe07a" opacity="0.16"/>
+  <circle cx="60" cy="60" r="44" fill="#ffe07a" opacity="0.14"/>
+  <path d="M60 9 L73.9 41.9 L109.4 45.1 L82.8 68.2 L90.6 102.9 L60 84.6 L29.4 102.9 L37.2 68.2 L10.6 45.1 L46.1 41.9 Z" fill="url(#starEdge)" stroke="#c57a12" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M60 16 L71.8 44.4 L102.2 47.1 L79.3 66.7 L86 96 L60 80.4 L34 96 L40.7 66.7 L17.8 47.1 L48.2 44.4 Z" fill="url(#starGold)"/>
+  <path d="M60 27 L67.6 47.4 L88.5 50.3 L72.1 64.1 L77 85.1 L60 74.6 L43 85.1 L47.9 64.1 L31.5 50.3 L52.4 47.4 Z" fill="#fff3b0" opacity="0.55"/>
+  <ellipse cx="49" cy="42" rx="11" ry="6" transform="rotate(-28 49 42)" fill="#ffffff" opacity="0.65"/>
+  <path d="M24 22 C25 29 27 31 34 32 C27 33 25 35 24 42 C23 35 21 33 14 32 C21 31 23 29 24 22 Z" fill="#fff8d6"/>
+  <path d="M97 80 C97.7 85 99 86.3 104 87 C99 87.7 97.7 89 97 94 C96.3 89 95 87.7 90 87 C95 86.3 96.3 85 97 80 Z" fill="#fff8d6" opacity="0.9"/>
+</svg>

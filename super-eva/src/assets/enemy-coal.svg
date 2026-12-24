@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <radialGradient id="coalAura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff574d" stop-opacity="0.34"/>
+      <stop offset="0.62" stop-color="#ff574d" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ff574d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coalBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#515974"/>
+      <stop offset="0.5" stop-color="#30354b"/>
+      <stop offset="1" stop-color="#151827"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="58" fill="url(#coalAura)"/>
+  <path d="M60 14 L86 20 L103 40 L108 68 L95 92 L72 106 L46 104 L24 92 L12 68 L16 40 L34 21 Z" fill="url(#coalBody)" stroke="#0d101a" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M34 21 L60 14 L86 20 L72 42 L46 40 Z" fill="#7a84a2" opacity="0.72"/>
+  <path d="M16 40 L34 21 L46 40 L28 58 Z" fill="#5d6682" opacity="0.62"/>
+  <path d="M86 20 L103 40 L92 58 L72 42 Z" fill="#414861" opacity="0.9"/>
+  <path d="M46 40 L72 42 L64 60 L40 58 Z" fill="#3a415b" opacity="0.75"/>
+  <path d="M95 92 L72 106 L64 84 L88 76 Z" fill="#1f2436" opacity="0.8"/>
+  <path d="M24 92 L46 104 L54 84 L30 76 Z" fill="#262b3f" opacity="0.7"/>
+  <path d="M28 58 L40 58 L44 76 L30 76 Z" fill="#272c40" opacity="0.45"/>
+
+  <path d="M31 50 L54 58 L51 68 L34 62 Z" fill="#fff4cf"/>
+  <path d="M89 50 L66 58 L69 68 L86 62 Z" fill="#fff4cf"/>
+  <circle cx="44" cy="60" r="4.2" fill="#ff3b30"/>
+  <circle cx="76" cy="60" r="4.2" fill="#ff3b30"/>
+  <circle cx="42.6" cy="58.6" r="1.4" fill="#ffffff" opacity="0.85"/>
+  <circle cx="74.6" cy="58.6" r="1.4" fill="#ffffff" opacity="0.85"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 41 L52 49" stroke="#ff5a4f" stroke-width="4.5"/>
+    <path d="M93 41 L68 49" stroke="#ff5a4f" stroke-width="4.5"/>
+    <path d="M40 85 L49 79 L57 85 L65 79 L73 85 L80 81" stroke="#ff8477" stroke-width="4"/>
+  </g>
+</svg>

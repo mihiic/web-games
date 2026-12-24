@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <radialGradient id="redGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff6a5a" stop-opacity="0.95"/>
+      <stop offset="0.32" stop-color="#ff3b34" stop-opacity="0.72"/>
+      <stop offset="0.62" stop-color="#ff2330" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ff1020" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#redGlow)"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <radialGradient id="shieldHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8bffe4" stop-opacity="0.45"/>
+      <stop offset="0.62" stop-color="#8bffe4" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#8bffe4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shieldOrb" cx="0.36" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#eafffb"/>
+      <stop offset="0.38" stop-color="#8ff0df"/>
+      <stop offset="0.78" stop-color="#38bfb4"/>
+      <stop offset="1" stop-color="#1b8f8f"/>
+    </radialGradient>
+    <g id="flakeArm" fill="none">
+      <path d="M60 59 V32"/>
+      <path d="M60 41 L53 34"/>
+      <path d="M60 41 L67 34"/>
+    </g>
+  </defs>
+
+  <circle cx="60" cy="60" r="58" fill="url(#shieldHalo)"/>
+  <circle cx="60" cy="60" r="42" fill="url(#shieldOrb)" stroke="#d8fff8" stroke-width="4"/>
+  <circle cx="60" cy="60" r="35" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.4"/>
+
+  <g stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#flakeArm"/>
+    <use href="#flakeArm" transform="rotate(60 60 60)"/>
+    <use href="#flakeArm" transform="rotate(120 60 60)"/>
+    <use href="#flakeArm" transform="rotate(180 60 60)"/>
+    <use href="#flakeArm" transform="rotate(240 60 60)"/>
+    <use href="#flakeArm" transform="rotate(300 60 60)"/>
+  </g>
+  <circle cx="60" cy="60" r="5" fill="#ffffff"/>
+
+  <path d="M30 49 C34 35 46 25 62 24 C50 29 40 37 35 51 Z" fill="#ffffff" opacity="0.75"/>
+  <path d="M100 26 C100.8 32 102.7 33.8 108.5 34.5 C102.7 35.2 100.8 37 100 43 C99.2 37 97.3 35.2 91.5 34.5 C97.3 33.8 99.2 32 100 26 Z" fill="#f2fffc"/>
+</svg>

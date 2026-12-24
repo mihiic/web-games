@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#040916"/>
+      <stop offset="0.28" stop-color="#08172f"/>
+      <stop offset="0.55" stop-color="#12325a"/>
+      <stop offset="0.72" stop-color="#27547f"/>
+      <stop offset="0.86" stop-color="#4f7fa6"/>
+      <stop offset="1" stop-color="#89abc7"/>
+    </linearGradient>
+
+    <radialGradient id="horizonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9cc6e8" stop-opacity="0.4"/>
+      <stop offset="0.6" stop-color="#6b9cc5" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#6b9cc5" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="moonHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff1c4" stop-opacity="0.5"/>
+      <stop offset="0.38" stop-color="#ffe7ac" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#ffe7ac" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="moonDisc" cx="0.36" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#fffef7"/>
+      <stop offset="0.6" stop-color="#fbf0cd"/>
+      <stop offset="1" stop-color="#e8d6a8"/>
+    </radialGradient>
+
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7199bd"/>
+      <stop offset="0.55" stop-color="#93b7d6"/>
+      <stop offset="1" stop-color="#bdd8ec"/>
+    </linearGradient>
+
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b5d2e9"/>
+      <stop offset="0.55" stop-color="#d5e8f6"/>
+      <stop offset="1" stop-color="#edf6fd"/>
+    </linearGradient>
+
+    <linearGradient id="snowFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset="0.55" stop-color="#eef7ff"/>
+      <stop offset="1" stop-color="#d3e6f6"/>
+    </linearGradient>
+
+    <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e5a4f"/>
+      <stop offset="0.5" stop-color="#113c3d"/>
+      <stop offset="1" stop-color="#082330"/>
+    </linearGradient>
+
+    <path id="sparkle" d="M0 -14 C2 -5 5 -2 14 0 C5 2 2 5 0 14 C-2 5 -5 2 -14 0 C-5 -2 -2 -5 0 -14Z"/>
+
+    <g id="tree">
+      <rect x="-9" y="-58" width="18" height="66" rx="4" fill="#1a2b35"/>
+      <path d="M0 -340 L84 -196 L44 -196 L118 -98 L66 -98 L146 6 L-146 6 L-66 -98 L-118 -98 L-44 -196 L-84 -196Z" fill="url(#pine)"/>
+      <path d="M0 -340 L-84 -196 L-44 -196 L-118 -98 L-66 -98 L-146 6 L0 6Z" fill="#04141c" opacity="0.2"/>
+
+      <path d="M0 -340 L47 -258 C34 -244 20 -252 9 -232 C0 -244 -16 -246 -28 -236 C-37 -250 -42 -254 -47 -258Z" fill="#f7fcff"/>
+      <path d="M-84 -196 L-44 -196 C-54 -184 -66 -186 -76 -172Z" fill="#f2f9ff" opacity="0.94"/>
+      <path d="M44 -196 L84 -196 C72 -184 62 -186 50 -172Z" fill="#e4f2fc" opacity="0.9"/>
+      <path d="M-118 -98 L-66 -98 C-80 -86 -94 -88 -106 -74Z" fill="#f2f9ff" opacity="0.94"/>
+      <path d="M66 -98 L118 -98 C102 -86 90 -88 76 -74Z" fill="#e4f2fc" opacity="0.9"/>
+
+      <g>
+        <circle cx="-26" cy="-128" r="12" fill="#ffd166" opacity="0.2"/>
+        <circle cx="-26" cy="-128" r="4.4" fill="#ffe5a1"/>
+        <circle cx="30" cy="-112" r="11" fill="#ff9568" opacity="0.2"/>
+        <circle cx="30" cy="-112" r="4.2" fill="#ffb18e"/>
+        <circle cx="66" cy="-34" r="11" fill="#ffd166" opacity="0.2"/>
+        <circle cx="66" cy="-34" r="4.2" fill="#ffe5a1"/>
+        <circle cx="-68" cy="-22" r="10" fill="#ff9568" opacity="0.2"/>
+        <circle cx="-68" cy="-22" r="4" fill="#ffb18e"/>
+        <circle cx="-8" cy="-44" r="11" fill="#ffd166" opacity="0.2"/>
+        <circle cx="-8" cy="-44" r="4.2" fill="#ffe5a1"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Night sky -->
+  <rect width="900" height="1600" fill="url(#sky)"/>
+  <ellipse cx="450" cy="1120" rx="620" ry="330" fill="url(#horizonGlow)"/>
+
+  <!-- Stars -->
+  <g fill="#dcecff">
+    <circle cx="62" cy="74" r="2.2" opacity="0.85"/>
+    <circle cx="150" cy="124" r="1.4" opacity="0.65"/>
+    <circle cx="258" cy="62" r="1.8" opacity="0.75"/>
+    <circle cx="358" cy="142" r="1.2" opacity="0.55"/>
+    <circle cx="466" cy="84" r="2.4" opacity="0.85"/>
+    <circle cx="560" cy="150" r="1.3" opacity="0.6"/>
+    <circle cx="628" cy="72" r="1.7" opacity="0.7"/>
+    <circle cx="822" cy="112" r="2" opacity="0.8"/>
+    <circle cx="862" cy="262" r="1.4" opacity="0.6"/>
+    <circle cx="44" cy="302" r="1.5" opacity="0.6"/>
+    <circle cx="112" cy="432" r="2.1" opacity="0.75"/>
+    <circle cx="82" cy="562" r="1.1" opacity="0.5"/>
+    <circle cx="842" cy="472" r="1.7" opacity="0.65"/>
+    <circle cx="802" cy="622" r="1.2" opacity="0.5"/>
+    <circle cx="32" cy="762" r="1.6" opacity="0.55"/>
+    <circle cx="862" cy="782" r="1.3" opacity="0.5"/>
+    <circle cx="142" cy="882" r="1" opacity="0.45"/>
+    <circle cx="762" cy="864" r="1.5" opacity="0.5"/>
+    <circle cx="52" cy="1012" r="1.2" opacity="0.45"/>
+    <circle cx="852" cy="992" r="1.3" opacity="0.45"/>
+    <circle cx="600" cy="332" r="1.1" opacity="0.45"/>
+    <circle cx="312" cy="372" r="1.2" opacity="0.45"/>
+    <circle cx="202" cy="562" r="1" opacity="0.4"/>
+    <circle cx="702" cy="742" r="1.2" opacity="0.45"/>
+    <circle cx="252" cy="902" r="1.1" opacity="0.4"/>
+    <circle cx="622" cy="982" r="1" opacity="0.4"/>
+    <circle cx="402" cy="252" r="1.1" opacity="0.45"/>
+    <circle cx="532" cy="262" r="1" opacity="0.4"/>
+    <circle cx="842" cy="62" r="1.2" opacity="0.5"/>
+    <circle cx="92" cy="202" r="1" opacity="0.45"/>
+    <circle cx="782" cy="382" r="0.9" opacity="0.4"/>
+    <circle cx="172" cy="712" r="0.9" opacity="0.4"/>
+    <circle cx="662" cy="542" r="0.9" opacity="0.4"/>
+    <circle cx="86" cy="882" r="0.8" opacity="0.35"/>
+  </g>
+
+  <g fill="#ffe7a8">
+    <use href="#sparkle" transform="translate(120 232) scale(1.05)" opacity="0.9"/>
+    <use href="#sparkle" transform="translate(820 436) scale(0.7)" opacity="0.75"/>
+    <use href="#sparkle" transform="translate(56 688) scale(0.8)" opacity="0.7"/>
+    <use href="#sparkle" transform="translate(764 926) scale(0.6)" opacity="0.65"/>
+    <use href="#sparkle" transform="translate(302 88) scale(0.55)" opacity="0.6"/>
+    <use href="#sparkle" transform="translate(860 704) scale(0.5)" opacity="0.55"/>
+  </g>
+
+  <!-- Moon -->
+  <circle cx="700" cy="218" r="176" fill="url(#moonHalo)"/>
+  <circle cx="700" cy="218" r="62" fill="url(#moonDisc)"/>
+  <g fill="#d6c6a0" opacity="0.4">
+    <circle cx="682" cy="202" r="10"/>
+    <circle cx="722" cy="190" r="6"/>
+    <circle cx="712" cy="236" r="13"/>
+    <circle cx="678" cy="236" r="4.5"/>
+    <circle cx="734" cy="222" r="4"/>
+  </g>
+
+  <!-- Distant snowy hills -->
+  <path d="M0 1190 C80 1150 150 1120 236 1140 C306 1098 372 1088 448 1132 C520 1084 588 1092 660 1138 C730 1112 824 1128 900 1176 L900 1600 L0 1600Z" fill="url(#hillFar)"/>
+  <g fill="#eef8ff" opacity="0.5">
+    <path d="M350 1112 C384 1098 418 1108 448 1132 C418 1122 386 1124 352 1146Z"/>
+    <path d="M542 1112 C578 1098 620 1112 660 1138 C620 1124 582 1126 544 1142Z"/>
+    <path d="M194 1134 C212 1128 228 1130 250 1142 C230 1140 214 1144 196 1152Z"/>
+  </g>
+
+  <!-- Middle snow banks -->
+  <path d="M0 1300 C100 1250 210 1256 330 1292 C450 1328 540 1270 660 1258 C770 1248 840 1272 900 1300 L900 1600 L0 1600Z" fill="url(#hillMid)"/>
+
+  <!-- Pines -->
+  <use href="#tree" transform="translate(336 1446) scale(0.58)"/>
+  <use href="#tree" transform="translate(596 1438) scale(0.62)"/>
+  <use href="#tree" transform="translate(208 1492) scale(0.98)"/>
+  <use href="#tree" transform="translate(692 1488) scale(0.9)"/>
+
+  <!-- Foreground snowdrift -->
+  <path d="M0 1432 C100 1394 200 1404 310 1440 C420 1476 520 1470 620 1438 C720 1406 820 1410 900 1438 L900 1600 L0 1600Z" fill="url(#snowFront)"/>
+  <path d="M0 1468 C100 1436 205 1444 308 1474 C420 1508 528 1500 628 1470 C730 1440 820 1446 900 1470 L900 1498 C820 1478 732 1472 634 1500 C530 1530 420 1538 304 1504 C204 1478 106 1470 0 1500Z" fill="#bdd8ef" opacity="0.45"/>
+
+  <!-- Snow glints -->
+  <g fill="#ffffff">
+    <circle cx="112" cy="1492" r="2.2" opacity="0.85"/>
+    <circle cx="170" cy="1532" r="1.5" opacity="0.7"/>
+    <circle cx="284" cy="1512" r="1.8" opacity="0.8"/>
+    <circle cx="352" cy="1550" r="1.3" opacity="0.65"/>
+    <circle cx="446" cy="1518" r="2" opacity="0.8"/>
+    <circle cx="514" cy="1552" r="1.4" opacity="0.65"/>
+    <circle cx="610" cy="1510" r="1.8" opacity="0.75"/>
+    <circle cx="692" cy="1546" r="1.3" opacity="0.65"/>
+    <circle cx="786" cy="1508" r="2" opacity="0.8"/>
+    <circle cx="842" cy="1542" r="1.4" opacity="0.65"/>
+  </g>
+</svg>

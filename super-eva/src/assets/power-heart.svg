@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <radialGradient id="goldHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe27a" stop-opacity="0.5"/>
+      <stop offset="0.62" stop-color="#ffe27a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffe27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldHeart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe3"/>
+      <stop offset="0.38" stop-color="#ffe589"/>
+      <stop offset="0.72" stop-color="#ffc648"/>
+      <stop offset="1" stop-color="#e89823"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset="1" stop-color="#d8891b"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="58" fill="url(#goldHalo)"/>
+  <path d="M60 90 C55 85 25 66 25 43 C25 30 35 21 47 21 C54 21 58.5 24 60 29.5 C61.5 24 66 21 73 21 C85 21 95 30 95 43 C95 66 65 85 60 90 Z" fill="url(#goldRim)" stroke="#c67b16" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M60 86 C56 82 30 64 30 43.5 C30 33 38 25.5 47.5 25.5 C53.5 25.5 58 28.5 60 33 C62 28.5 66.5 25.5 72.5 25.5 C82 25.5 90 33 90 43.5 C90 64 64 82 60 86 Z" fill="url(#goldHeart)"/>
+  <ellipse cx="47" cy="40" rx="9" ry="5.5" transform="rotate(-30 47 40)" fill="#ffffff" opacity="0.72"/>
+  <path d="M22 22 C22.9 29 25 31.1 32 32 C25 32.9 22.9 35 22 42 C21.1 35 19 32.9 12 32 C19 31.1 21.1 29 22 22 Z" fill="#fff7d2"/>
+  <path d="M97 74 C97.7 79 99 80.3 104 81 C99 81.7 97.7 83 97 88 C96.3 83 95 81.7 90 81 C95 80.3 96.3 79 97 74 Z" fill="#fff7d2" opacity="0.95"/>
+</svg>

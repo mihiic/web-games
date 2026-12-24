@@ -1,18 +1,22 @@
 {
-  "name": "game",
+  "name": "super-eva-christmas-adventure",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host"
-  },
-  "devDependencies": {
-    "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "phaser": "^3.90.0"
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource/luckiest-guy": "^5.3.1",
+    "pixi.js": "7.4.3",
+    "pixi3d": "2.5.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6"
   }
 }
